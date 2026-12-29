@@ -1,0 +1,2720 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="自考通关">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f4f6f5">
+<title>自考通关 · 行政管理 120402</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d7468'/%3E%3Cpath d='M20 33l8 8 16-18' fill='none' stroke='%23ffffff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f4f6f5;
+  --surface:#ffffff;
+  --surface-2:#f7faf9;
+  --surface-3:#eef3f1;
+  --ink:#131c19;
+  --ink-2:#3a4a44;
+  --muted:#6d7d77;
+  --line:#e3eae7;
+  --line-strong:#cdd9d4;
+  --brand:#0d7468;
+  --brand-2:#149e8d;
+  --brand-hover:#0a5e54;
+  --brand-soft:#e8f6f3;
+  --brand-border:#bfe4dc;
+  --amber:#b45309;
+  --amber-soft:#fef6e6;
+  --amber-border:#f4d593;
+  --purple:#6d28d9;
+  --purple-soft:#f3efff;
+  --danger:#c2410c;
+  --danger-soft:#fff1ec;
+  --r-xl:20px;
+  --r-lg:16px;
+  --r-md:12px;
+  --r-sm:8px;
+  --shadow-sm:0 1px 2px rgba(16,28,24,.04);
+  --shadow-md:0 2px 6px rgba(16,28,24,.04), 0 10px 28px rgba(16,28,24,.05);
+  --ease:cubic-bezier(0.22, 1, 0.36, 1);
+  --side-w:244px;
+  --tab-h:62px;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{
+  margin:0;
+  min-height:100%;
+  overflow-x:clip;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  font-size:14px;
+  line-height:1.5;
+}
+button,input{font:inherit;color:inherit}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:none}
+
+/* ---------- Shell ---------- */
+.shell{
+  display:flex;
+  min-height:100vh;
+}
+
+/* Desktop Sidebar */
+.rail{
+  width:var(--side-w);
+  flex:0 0 var(--side-w);
+  position:sticky;
+  top:0;
+  height:100vh;
+  background:var(--surface);
+  border-right:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  padding:20px 14px 16px;
+  z-index:20;
+}
+.brand-head{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:4px 8px 18px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:14px;
+}
+.brand-mark{
+  width:36px;
+  height:36px;
+  border-radius:10px;
+  background:linear-gradient(145deg,#0d7468,#149e8d);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  flex:0 0 36px;
+  box-shadow:0 4px 12px rgba(13,116,104,.22);
+}
+.brand-title{font-size:15px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.brand-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+
+.rail-nav{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  flex:1;
+}
+.rail-btn{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  padding:10px 12px;
+  border:none;
+  border-radius:var(--r-md);
+  background:transparent;
+  color:var(--ink-2);
+  font-size:13.5px;
+  font-weight:500;
+  cursor:pointer;
+  text-align:left;
+  transition:background .16s var(--ease), color .16s var(--ease);
+}
+.rail-btn:hover{background:var(--surface-2);color:var(--ink)}
+.rail-btn.active{
+  background:var(--brand-soft);
+  color:var(--brand);
+  font-weight:600;
+}
+.rail-btn svg{width:18px;height:18px;flex:0 0 18px;opacity:.82}
+.rail-btn.active svg{opacity:1}
+.rail-badge{
+  margin-left:auto;
+  font-size:11px;
+  font-variant-numeric:tabular-nums;
+  padding:2px 7px;
+  border-radius:99px;
+  background:var(--surface-3);
+  color:var(--muted);
+  font-weight:600;
+}
+.rail-btn.active .rail-badge{
+  background:rgba(13,116,104,.14);
+  color:var(--brand);
+}
+
+.rail-card{
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  border-radius:var(--r-md);
+  padding:12px;
+  margin-top:12px;
+}
+.rail-card-top{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  font-size:12px;
+  color:var(--muted);
+}
+.rail-card-top strong{
+  font-size:15px;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+.prog-track{
+  height:6px;
+  border-radius:99px;
+  background:var(--surface-3);
+  overflow:hidden;
+  margin-top:8px;
+}
+.prog-fill{
+  height:100%;
+  border-radius:99px;
+  background:linear-gradient(90deg,var(--brand-2),var(--brand));
+  width:0;
+  transition:width .35s var(--ease);
+}
+.rail-card-foot{
+  margin-top:8px;
+  font-size:11.5px;
+  color:var(--muted);
+  display:flex;
+  justify-content:space-between;
+}
+
+/* Mobile Header + Bottom Tab Bar */
+.m-head{
+  display:none;
+  position:sticky;
+  top:0;
+  z-index:30;
+  height:52px;
+  padding:0 16px;
+  background:rgba(244,246,245,.86);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.m-head-title{font-size:16px;font-weight:700;letter-spacing:-.01em}
+.m-head-pill{
+  font-size:11.5px;
+  font-weight:600;
+  color:var(--brand);
+  background:var(--brand-soft);
+  border:1px solid var(--brand-border);
+  padding:3px 9px;
+  border-radius:99px;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+
+.tabbar{
+  display:none;
+  position:fixed;
+  left:0;right:0;bottom:0;
+  z-index:40;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-top:1px solid var(--line);
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+  grid-template-columns:repeat(4,1fr);
+}
+.tab-btn{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  border:none;
+  background:transparent;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:500;
+  padding:4px 0;
+  cursor:pointer;
+  border-radius:10px;
+  transition:color .15s;
+}
+.tab-btn svg{width:21px;height:21px}
+.tab-btn.active{color:var(--brand);font-weight:600}
+
+/* Main Stage */
+.main{
+  flex:1;
+  min-width:0;
+}
+.stage{
+  max-width:860px;
+  margin:0 auto;
+  padding:26px 28px 64px;
+}
+.view{display:none;animation:fadeUp .22s var(--ease)}
+.view.active{display:block}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ---------- Common Components ---------- */
+.page-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:18px;
+  flex-wrap:wrap;
+}
+.page-title{
+  font-size:22px;
+  font-weight:750;
+  letter-spacing:-.02em;
+  margin:0;
+  line-height:1.25;
+}
+.page-sub{
+  font-size:13px;
+  color:var(--muted);
+  margin-top:4px;
+}
+.head-pills{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:12px;
+  font-weight:600;
+  padding:5px 10px;
+  border-radius:99px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  color:var(--ink-2);
+  font-variant-numeric:tabular-nums;
+}
+.pill.brand{background:var(--brand-soft);border-color:var(--brand-border);color:var(--brand)}
+.pill.amber{background:var(--amber-soft);border-color:var(--amber-border);color:var(--amber)}
+.pill.purple{background:var(--purple-soft);border-color:#ddd6fe;color:var(--purple)}
+
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--r-lg);
+  box-shadow:var(--shadow-sm);
+}
+.card-pad{padding:18px}
+.sec-label{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:22px 2px 10px;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--muted);
+}
+.sec-label button{
+  border:none;
+  background:transparent;
+  color:var(--brand);
+  font-size:12.5px;
+  font-weight:600;
+  cursor:pointer;
+  padding:2px 4px;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  height:36px;
+  padding:0 14px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:all .15s var(--ease);
+}
+.btn:hover{border-color:var(--line-strong);background:var(--surface-2)}
+.btn:active{transform:scale(.98)}
+.btn.primary{
+  background:var(--brand);
+  border-color:var(--brand);
+  color:#fff;
+}
+.btn.primary:hover{background:var(--brand-hover);border-color:var(--brand-hover)}
+.btn.done-state{
+  background:var(--brand-soft);
+  border-color:var(--brand-border);
+  color:var(--brand);
+}
+.btn.soft{
+  background:var(--surface-2);
+  border-color:var(--line);
+  color:var(--ink-2);
+}
+.btn.danger{
+  color:var(--danger);
+  border-color:#fed7aa;
+  background:var(--danger-soft);
+}
+.btn.sm{height:30px;padding:0 10px;font-size:12px;border-radius:8px}
+.btn.icon{width:32px;height:32px;padding:0;border-radius:8px}
+
+/* Custom Checkbox */
+.chk{
+  appearance:none;
+  -webkit-appearance:none;
+  width:20px;
+  height:20px;
+  flex:0 0 20px;
+  border-radius:6px;
+  border:1.8px solid #c3d0cb;
+  background:#fff;
+  cursor:pointer;
+  position:relative;
+  transition:all .16s var(--ease);
+  margin:0;
+}
+.chk:hover{border-color:var(--brand-2)}
+.chk:checked{
+  background:var(--brand);
+  border-color:var(--brand);
+}
+.chk:checked::after{
+  content:"";
+  position:absolute;
+  left:6px;top:2px;
+  width:5px;height:10px;
+  border:solid #fff;
+  border-width:0 2.2px 2.2px 0;
+  transform:rotate(42deg);
+}
+
+/* Segmented Control */
+.seg{
+  display:inline-flex;
+  background:var(--surface-3);
+  padding:3px;
+  border-radius:12px;
+  gap:2px;
+  max-width:100%;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.seg::-webkit-scrollbar{display:none}
+.seg button{
+  border:none;
+  background:transparent;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:600;
+  padding:7px 14px;
+  border-radius:9px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:all .16s var(--ease);
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.seg button.active{
+  background:var(--surface);
+  color:var(--ink);
+  box-shadow:0 1px 3px rgba(16,28,24,.08);
+}
+.seg button .ct{
+  font-size:11px;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.seg button.active .ct{color:var(--brand)}
+
+/* ---------- Today View ---------- */
+.catchup-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 14px;
+  border-radius:var(--r-md);
+  background:var(--amber-soft);
+  border:1px solid var(--amber-border);
+  margin-bottom:14px;
+  color:#854d0e;
+  font-size:13px;
+}
+.catchup-bar strong{color:#713f12}
+
+.focus-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--r-xl);
+  box-shadow:var(--shadow-md);
+  overflow:hidden;
+}
+.focus-card.is-done{
+  border-color:var(--brand-border);
+}
+.focus-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:18px 20px 14px;
+  border-bottom:1px solid var(--line);
+  flex-wrap:wrap;
+}
+.focus-meta{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.focus-date{
+  font-size:18px;
+  font-weight:750;
+  letter-spacing:-.02em;
+}
+.focus-daynum{
+  font-size:12px;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.stepper{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+
+.urgent-banner{
+  margin:14px 20px 0;
+  padding:10px 13px;
+  border-radius:10px;
+  background:var(--amber-soft);
+  border:1px solid var(--amber-border);
+  color:#92400e;
+  font-size:12.5px;
+  font-weight:600;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+/* Built-in Study Timer Strip */
+.timer-strip{
+  margin:14px 20px 0;
+  padding:10px 14px;
+  border-radius:var(--r-md);
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.timer-info{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.timer-presets{
+  display:inline-flex;
+  gap:4px;
+}
+.preset-chip{
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--muted);
+  font-size:11.5px;
+  font-weight:600;
+  padding:4px 9px;
+  border-radius:7px;
+  cursor:pointer;
+  transition:all .14s;
+}
+.preset-chip.active{
+  background:var(--brand-soft);
+  border-color:var(--brand-border);
+  color:var(--brand);
+}
+.timer-ctrl{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.timer-btns{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.timer-clock{
+  font-size:18px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.02em;
+  min-width:56px;
+  text-align:right;
+  color:var(--ink);
+}
+.timer-clock.running{color:var(--brand)}
+
+/* Video Checklist in Focus Card */
+.vid-list{
+  padding:14px 20px 6px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.vid-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 14px;
+  border-radius:var(--r-md);
+  border:1px solid var(--line);
+  background:var(--surface);
+  transition:border-color .15s, background .15s;
+}
+.vid-item:hover{border-color:var(--line-strong)}
+.vid-item.checked{
+  background:var(--surface-2);
+  border-color:var(--line);
+}
+.vid-item.checked .vid-title{
+  text-decoration:line-through;
+  color:var(--muted);
+}
+.vid-body{flex:1;min-width:0}
+.vid-title{
+  font-size:14px;
+  font-weight:600;
+  color:var(--ink);
+  line-height:1.4;
+  word-break:break-word;
+}
+.vid-sub{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-top:4px;
+  font-size:12px;
+  color:var(--muted);
+  flex-wrap:wrap;
+}
+.mini-tag{
+  display:inline-flex;
+  align-items:center;
+  font-size:11px;
+  font-weight:600;
+  padding:1px 7px;
+  border-radius:6px;
+  background:var(--surface-3);
+  color:var(--ink-2);
+}
+.mini-tag.practice{background:var(--amber-soft);color:var(--amber)}
+.mini-tag.seg{background:var(--brand-soft);color:var(--brand)}
+.mini-tag.opened{background:#e0f2fe;color:#0369a1}
+
+.watch-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:7px 12px;
+  border-radius:9px;
+  background:var(--brand-soft);
+  border:1px solid var(--brand-border);
+  color:var(--brand);
+  font-size:12.5px;
+  font-weight:600;
+  white-space:nowrap;
+  flex-shrink:0;
+  transition:all .14s;
+}
+.watch-btn:hover{
+  background:var(--brand);
+  border-color:var(--brand);
+  color:#fff;
+}
+
+.note-row{
+  padding:6px 20px 14px;
+}
+.note-input{
+  width:100%;
+  border:1px solid transparent;
+  background:var(--surface-2);
+  border-radius:10px;
+  padding:9px 12px;
+  font-size:13px;
+  color:var(--ink);
+  outline:none;
+  transition:border-color .15s, background .15s;
+}
+.note-input::placeholder{color:#95a39e}
+.note-input:focus{
+  background:var(--surface);
+  border-color:var(--brand-border);
+}
+
+.focus-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 20px;
+  background:var(--surface-2);
+  border-top:1px solid var(--line);
+  flex-wrap:wrap;
+}
+.focus-foot-info{
+  font-size:12.5px;
+  color:var(--muted);
+}
+.focus-foot-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-left:auto;
+}
+
+/* Milestone Compact Card */
+.ms-next{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  padding:14px 16px;
+}
+.ms-next-body{flex:1;min-width:0}
+.ms-next-top{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.ms-date{font-weight:700;font-size:13.5px}
+.ms-desc{font-size:13px;color:var(--ink-2);margin-top:4px;line-height:1.55}
+
+/* Subject Progress 4-Grid */
+.subj-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+.subj-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:13px 14px;
+  cursor:pointer;
+  text-align:left;
+  transition:border-color .15s, transform .15s;
+}
+.subj-card:hover{
+  border-color:var(--brand-border);
+  transform:translateY(-1px);
+}
+.subj-name{font-size:13.5px;font-weight:700;color:var(--ink)}
+.subj-stat{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:4px;
+  font-variant-numeric:tabular-nums;
+}
+
+/* Upcoming 3 days */
+.up-list{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.up-item{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:12px 14px;
+  cursor:pointer;
+  text-align:left;
+  transition:border-color .15s;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.up-item:hover{border-color:var(--brand-border)}
+.up-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:12px;
+  color:var(--muted);
+}
+.up-top b{color:var(--ink);font-size:13px}
+.up-title{
+  font-size:12.5px;
+  color:var(--ink-2);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+/* ---------- Plan View ---------- */
+.plan-bar{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-bottom:14px;
+}
+.plan-controls{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.search-box{
+  flex:1;
+  min-width:190px;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:0 11px;
+  height:36px;
+  transition:border-color .15s;
+}
+.search-box:focus-within{border-color:var(--brand-2)}
+.search-box svg{width:15px;height:15px;color:var(--muted);flex-shrink:0}
+.search-box input{
+  border:none;
+  outline:none;
+  background:transparent;
+  width:100%;
+  font-size:13px;
+}
+.search-clear{
+  border:none;
+  background:transparent;
+  color:var(--muted);
+  cursor:pointer;
+  font-size:15px;
+  padding:0 2px;
+  display:none;
+}
+.search-clear.show{display:inline}
+
+.chip-row{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  padding-bottom:2px;
+}
+.chip-row::-webkit-scrollbar{display:none}
+.chip{
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink-2);
+  font-size:12px;
+  font-weight:600;
+  padding:5px 11px;
+  border-radius:99px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:all .14s;
+}
+.chip:hover{border-color:var(--line-strong)}
+.chip.active{
+  background:var(--ink);
+  border-color:var(--ink);
+  color:#fff;
+}
+
+details.wk-group{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  margin-bottom:10px;
+  overflow:hidden;
+}
+details.wk-group > summary{
+  list-style:none;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:13px 16px;
+  user-select:none;
+}
+details.wk-group > summary::-webkit-details-marker{display:none}
+details.wk-group > summary .chev{
+  color:var(--muted);
+  transition:transform .18s var(--ease);
+  display:inline-flex;
+}
+details.wk-group[open] > summary .chev{transform:rotate(90deg)}
+.wk-title{font-weight:700;font-size:13.5px}
+.wk-sub{font-size:12px;color:var(--muted)}
+.wk-right{
+  margin-left:auto;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:12px;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.wk-bar{width:68px;height:5px;border-radius:99px;background:var(--surface-3);overflow:hidden}
+.wk-bar i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .25s var(--ease)}
+.wk-body{
+  padding:4px 12px 12px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.task-row{
+  display:flex;
+  align-items:flex-start;
+  gap:11px;
+  padding:11px 12px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:var(--surface);
+  transition:border-color .15s, background .15s;
+}
+.task-row:hover{border-color:var(--line-strong)}
+.task-row.is-today{
+  border-color:var(--brand-border);
+  background:linear-gradient(180deg,#f5fcfa,#ffffff);
+}
+.task-row.is-warn{
+  background:var(--amber-soft);
+  border-color:var(--amber-border);
+}
+.task-row.is-done{
+  background:var(--surface-2);
+}
+.task-row.is-done .t-day,
+.task-row.is-done .t-links a{opacity:.5}
+.task-row.is-done .t-links a{text-decoration:line-through}
+.task-main{flex:1;min-width:0}
+.task-top{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  flex-wrap:wrap;
+}
+.t-day{font-weight:700;font-size:13.5px;font-variant-numeric:tabular-nums}
+.t-course{font-size:12px;color:var(--muted)}
+.t-right{
+  margin-left:auto;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.t-mins{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.t-focus{
+  border:none;
+  background:var(--brand-soft);
+  color:var(--brand);
+  font-size:11.5px;
+  font-weight:600;
+  padding:3px 8px;
+  border-radius:6px;
+  cursor:pointer;
+}
+.t-focus:hover{background:var(--brand);color:#fff}
+.t-flag{
+  font-size:12px;
+  color:var(--amber);
+  font-weight:600;
+  margin-top:5px;
+}
+.t-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:7px;
+}
+.t-links a{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  font-size:12px;
+  padding:4px 9px;
+  border-radius:8px;
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  color:#0f564c;
+  line-height:1.35;
+}
+.t-links a:hover{
+  background:var(--brand-soft);
+  border-color:var(--brand-border);
+}
+.t-note-preview{
+  margin-top:6px;
+  font-size:12px;
+  color:var(--muted);
+  background:var(--surface-2);
+  padding:4px 8px;
+  border-radius:6px;
+}
+
+.empty-state{
+  text-align:center;
+  padding:42px 20px;
+  color:var(--muted);
+  font-size:13.5px;
+}
+
+/* ---------- Courses & Roadmap View ---------- */
+.course-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+.course-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:15px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.cc-top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:8px;
+}
+.cc-name{font-size:14px;font-weight:700;line-height:1.35}
+.cc-tags{display:flex;gap:5px;flex-shrink:0}
+.cc-book{font-size:12px;color:var(--muted);line-height:1.5}
+.cc-prog-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:12px;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.cc-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding-top:8px;
+  border-top:1px solid var(--line);
+  margin-top:auto;
+}
+
+/* Timeline */
+.timeline{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.tl-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:16px 18px;
+}
+.tl-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.tl-title{font-size:15px;font-weight:750}
+.tl-reg{font-size:12px;color:var(--muted)}
+.tl-slots{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.tl-slot{
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  font-size:13px;
+  line-height:1.5;
+}
+.tl-slot .mini-tag{flex-shrink:0}
+
+/* Milestones List */
+.ms-list{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.ms-row{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:13px 15px;
+  transition:border-color .15s;
+}
+.ms-row.done{background:var(--surface-2)}
+.ms-row.done .ms-date,.ms-row.done .ms-desc{opacity:.52;text-decoration:line-through}
+
+/* ---------- Guide & Data View ---------- */
+.stat-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin-bottom:16px;
+}
+.stat-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:14px 15px;
+}
+.stat-k{font-size:12px;color:var(--muted)}
+.stat-v{
+  font-size:21px;
+  font-weight:750;
+  margin-top:4px;
+  letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;
+}
+.stat-v small{font-size:12px;font-weight:500;color:var(--muted)}
+
+.fee-list{
+  display:flex;
+  flex-direction:column;
+}
+.fee-row{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  padding:11px 0;
+  border-bottom:1px solid var(--line);
+  font-size:13px;
+}
+.fee-row:last-child{border-bottom:none}
+.fee-name{font-weight:600}
+.fee-desc{font-size:12px;color:var(--muted);margin-top:2px}
+.fee-amt{font-weight:700;color:var(--brand);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.rule-list{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.rule-item{
+  display:flex;
+  gap:11px;
+  align-items:flex-start;
+  font-size:13px;
+  line-height:1.6;
+}
+.rule-num{
+  width:22px;height:22px;
+  border-radius:7px;
+  background:var(--brand-soft);
+  color:var(--brand);
+  font-weight:700;
+  font-size:12px;
+  display:grid;
+  place-items:center;
+  flex:0 0 22px;
+  margin-top:1px;
+}
+
+.portal-row{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+.portal-card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:13px 15px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:13px;
+  color:var(--ink);
+  transition:border-color .15s;
+}
+.portal-card:hover{border-color:var(--brand-border)}
+.portal-card b{font-size:13.5px;display:block}
+.portal-card span{font-size:12px;color:var(--muted)}
+
+.backup-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+.source-foot{
+  margin-top:18px;
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.7;
+  padding:0 2px;
+}
+
+/* Toast & Modal */
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:24px;
+  transform:translate(-50%, 16px);
+  background:#131c19;
+  color:#fff;
+  font-size:13px;
+  font-weight:500;
+  padding:9px 16px;
+  border-radius:99px;
+  box-shadow:0 8px 24px rgba(0,0,0,.18);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s var(--ease), transform .22s var(--ease);
+  z-index:90;
+  white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translate(-50%, 0)}
+
+.modal-mask{
+  position:fixed;
+  inset:0;
+  background:rgba(19,28,25,.42);
+  backdrop-filter:blur(4px);
+  display:grid;
+  place-items:center;
+  z-index:100;
+  padding:16px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .18s var(--ease);
+}
+.modal-mask.show{opacity:1;pointer-events:auto}
+.modal-box{
+  width:100%;
+  max-width:380px;
+  background:var(--surface);
+  border-radius:var(--r-lg);
+  padding:20px;
+  box-shadow:0 20px 50px rgba(0,0,0,.2);
+  transform:translateY(10px) scale(.98);
+  transition:transform .2s var(--ease);
+}
+.modal-mask.show .modal-box{transform:translateY(0) scale(1)}
+.modal-title{font-size:16px;font-weight:700;margin:0 0 6px}
+.modal-desc{font-size:13px;color:var(--muted);margin:0 0 18px;line-height:1.6}
+.modal-btns{display:flex;justify-content:flex-end;gap:8px}
+
+/* ---------- Responsive ---------- */
+@media (max-width:860px){
+  .rail{display:none}
+  .m-head{display:flex}
+  .tabbar{display:grid}
+  .stage{padding:14px 14px calc(84px + env(safe-area-inset-bottom))}
+  .page-head{margin-bottom:12px}
+  .page-title{display:none}
+  .page-sub{margin-top:0}
+  .focus-top{padding:15px 16px 12px}
+  .focus-date{font-size:16.5px}
+  .timer-strip{margin:12px 16px 0;padding:10px 12px}
+  .urgent-banner{margin:12px 16px 0}
+  .vid-list{padding:12px 16px 6px}
+  .vid-item{padding:11px 12px;gap:10px}
+  .note-row{padding:4px 16px 12px}
+  .focus-foot{padding:12px 16px}
+  .subj-grid{grid-template-columns:repeat(2,1fr)}
+  .up-list{grid-template-columns:1fr}
+  .course-grid{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .portal-row{grid-template-columns:1fr}
+  .wk-bar{display:none}
+  .toast{bottom:calc(74px + env(safe-area-inset-bottom))}
+}
+@media (max-width:520px){
+  .timer-strip{flex-direction:column;align-items:stretch;gap:8px}
+  .timer-ctrl{justify-content:space-between}
+  .timer-clock{text-align:left}
+  .focus-foot{flex-direction:column;align-items:stretch;gap:10px}
+  .focus-foot-actions{margin-left:0;width:100%}
+  .focus-foot-actions .btn{flex:1}
+  .ms-next{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <!-- Desktop Sidebar -->
+  <aside class="rail">
+    <div class="brand-head">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <div>
+        <div class="brand-title">自考通关</div>
+        <div class="brand-sub">浙工商 · 行政管理 120402</div>
+      </div>
+    </div>
+
+    <nav class="rail-nav" aria-label="主导航">
+      <button class="rail-btn active" data-tab="today">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        今日执行
+        <span class="rail-badge" id="badge-today">今日</span>
+      </button>
+      <button class="rail-btn" data-tab="plan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M8 14h4M8 18h8"/></svg>
+        学习计划
+        <span class="rail-badge" id="badge-plan">0/172</span>
+      </button>
+      <button class="rail-btn" data-tab="courses">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        课程与考期
+        <span class="rail-badge">13 门</span>
+      </button>
+      <button class="rail-btn" data-tab="guide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+        指南与数据
+      </button>
+    </nav>
+
+    <div class="rail-card">
+      <div class="rail-card-top">
+        <span>第 1 期进度</span>
+        <strong id="rail-pct">0%</strong>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="rail-bar"></div></div>
+      <div class="rail-card-foot">
+        <span id="rail-cnt">0 / 93 天</span>
+        <span id="rail-exam">距首考 — 天</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <!-- Mobile Top Bar -->
+    <header class="m-head">
+      <div class="m-head-title" id="m-title">今日执行</div>
+      <div class="m-head-pill" id="m-countdown">距首考 — 天</div>
+    </header>
+
+    <div class="stage">
+      <!-- ==================== VIEW 1: TODAY ==================== -->
+      <section class="view active" id="view-today"></section>
+
+      <!-- ==================== VIEW 2: PLAN ==================== -->
+      <section class="view" id="view-plan"></section>
+
+      <!-- ==================== VIEW 3: COURSES ==================== -->
+      <section class="view" id="view-courses"></section>
+
+      <!-- ==================== VIEW 4: GUIDE ==================== -->
+      <section class="view" id="view-guide"></section>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile Bottom Tab Bar -->
+<nav class="tabbar" aria-label="底部导航">
+  <button class="tab-btn active" data-tab="today">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    <span>今日</span>
+  </button>
+  <button class="tab-btn" data-tab="plan">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M8 14h4M8 18h8"/></svg>
+    <span>计划</span>
+  </button>
+  <button class="tab-btn" data-tab="courses">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    <span>课程</span>
+  </button>
+  <button class="tab-btn" data-tab="guide">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+    <span>我的</span>
+  </button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<!-- Confirm Modal -->
+<div class="modal-mask" id="modal-mask">
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <h3 class="modal-title" id="modal-title">确认操作</h3>
+    <p class="modal-desc" id="modal-desc"></p>
+    <div class="modal-btns">
+      <button class="btn" id="modal-cancel">取消</button>
+      <button class="btn danger" id="modal-ok">确认清空</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="import-file" accept=".json,application/json" style="display:none">
+
+<script>
+const P1 = [["2026-12-29", "马原", 25, [["BV1dwidY1Ebx", 1, "考情分析", 4, 0, 1], ["BV1dwidY1Ebx", 3, "导论-上", 12, 0, 1], ["BV1dwidY1Ebx", 4, "导论-中", 9, 0, 1]]], ["2026-12-30", "马原", 37, [["BV1dwidY1Ebx", 5, "导论-下", 17, 0, 1], ["BV1dwidY1Ebx", 6, "世界的多样性与物质统一性", 20, 0, 1]]], ["2026-12-31", "马原", 21, [["BV1dwidY1Ebx", 7, "随堂练习-世界的多样性与物质统一性", 2, 0, 1], ["BV1dwidY1Ebx", 8, "哲学派别划分与物质的定义", 12, 0, 1], ["BV1dwidY1Ebx", 9, "物质与运动与静止的关系", 7, 0, 1]]], ["2027-01-01", "马原", 28, [["BV1dwidY1Ebx", 10, "物质与意识的辩证关系（上）", 16, 0, 1], ["BV1dwidY1Ebx", 11, "物质与意识的辩证关系（下）", 8, 0, 1], ["BV1dwidY1Ebx", 12, "随堂练习-物质与意识的辩证关系", 4, 0, 1]]], ["2027-01-02", "马原", 36, [["BV1dwidY1Ebx", 13, "两大特征和三大规律", 17, 0, 1], ["BV1dwidY1Ebx", 14, "对立统一规律（矛盾）", 19, 0, 1]]], ["2027-01-03", "马原", 32, [["BV1dwidY1Ebx", 15, "三大规律（其二）", 11, 0, 1], ["BV1dwidY1Ebx", 16, "五对范畴", 8, 0, 1], ["BV1dwidY1Ebx", 17, "唯物辩证法是认识世界和改造世界的根本方法", 13, 0, 1]]], ["2027-01-04", "马原", 35, [["BV1dwidY1Ebx", 18, "实践与认识（上）", 14, 0, 1], ["BV1dwidY1Ebx", 19, "随堂练习-实践与认识（上）", 2, 0, 1], ["BV1dwidY1Ebx", 20, "实践与认识(下)", 19, 0, 1]]], ["2027-01-05", "马原", 30, [["BV1dwidY1Ebx", 21, "随堂练习-实践与认识(下)", 9, 0, 1], ["BV1dwidY1Ebx", 22, "真理与价值（上）", 21, 0, 1]]], ["2027-01-06", "马原", 16, [["BV1dwidY1Ebx", 23, "随堂练习-真理与价值（上）", 1, 0, 1], ["BV1dwidY1Ebx", 24, "真理与价值（下）", 10, 0, 1], ["BV1dwidY1Ebx", 25, "认识世界和改造世界", 5, 0, 1]]], ["2027-01-07", "马原", 26, [["BV1dwidY1Ebx", 26, "社会意识与社会存在", 11, 0, 1], ["BV1dwidY1Ebx", 27, "随堂练习-社会意识与社会存在", 4, 0, 1], ["BV1dwidY1Ebx", 28, "社会意识与社会存在的关系", 11, 0, 1]]], ["2027-01-08", "马原", 14, [["BV1dwidY1Ebx", 29, "随堂练习-社会意识与社会存在的关系", 2, 0, 1], ["BV1dwidY1Ebx", 30, "人类社会两大基本矛盾（上）", 12, 0, 1]]], ["2027-01-09", "马原", 18, [["BV1dwidY1Ebx", 32, "随堂练习-人类社会两大基本矛盾（上）", 2, 0, 1], ["BV1dwidY1Ebx", 33, "人类社会两大基本矛盾（下）", 14, 0, 1], ["BV1dwidY1Ebx", 34, "随堂练习-人类社会两大基本矛盾（下）", 2, 0, 1]]], ["2027-01-10", "马原", 14, [["BV1dwidY1Ebx", 35, "社会历史发展的动力", 6, 0, 1], ["BV1dwidY1Ebx", 36, "随堂练习-社会历史发展的动力", 2, 0, 1], ["BV1dwidY1Ebx", 37, "人民群众在历史发展中的作用", 6, 0, 1]]], ["2027-01-11", "马原", 16, [["BV1dwidY1Ebx", 38, "随堂练习-人民群众在历史发展中的作用", 2, 0, 1], ["BV1dwidY1Ebx", 39, "商品经济和价值规律（上）", 14, 0, 1]]], ["2027-01-12", "马原", 35, [["BV1dwidY1Ebx", 40, "商品经济和价值规律（下）", 15, 0, 1], ["BV1dwidY1Ebx", 41, "随堂练习-商品经济和价值规律", 6, 0, 1], ["BV1dwidY1Ebx", 42, "以私有制为基础的商品经济的基本矛盾和商品经济的基本规律及其作用", 14, 0, 1]]], ["2027-01-13", "马原", 25, [["BV1dwidY1Ebx", 43, "随堂练习-以私有制为基础的商品经济的基本矛盾和商品经济的基本规律及其作用", 2, 0, 1], ["BV1dwidY1Ebx", 44, "资本主义经济制度的本质和生产剩余价值是资本主义生产方式的基本规律", 21, 0, 1], ["BV1dwidY1Ebx", 45, "随堂练习-资本主义经济制度的本质和生产剩余价值是资本主义生产方式的基", 2, 0, 1]]], ["2027-01-14", "马原", 16, [["BV1dwidY1Ebx", 47, "资本的生产过程和资本的本质", 11, 0, 1], ["BV1dwidY1Ebx", 48, "随堂练习-资本的生产过程和资本的本质", 5, 0, 1]]], ["2027-01-15", "马原", 41, [["BV1dwidY1Ebx", 49, "剩余价值生产的基本方法和资本积累", 18, 0, 1], ["BV1dwidY1Ebx", 50, "随堂练习-剩余价值生产的基本方法和资本积累", 3, 0, 1], ["BV1dwidY1Ebx", 51, "单个资本的循环和周转和资本主义经济危机", 20, 0, 1]]], ["2027-01-16", "马原", 35, [["BV1dwidY1Ebx", 53, "资本主义国家的职能和本质与资本主义的意识形态", 10, 0, 1], ["BV1dwidY1Ebx", 54, "随堂练习-资本主义国家的职能和本质与资本主义的意识形态", 1, 0, 1], ["BV1dwidY1Ebx", 55, "资本主义从自由竞争到垄断", 24, 0, 1]]], ["2027-01-17", "马原", 29, [["BV1dwidY1Ebx", 56, "随堂练习-资本主义从自由竞争到垄断", 3, 0, 1], ["BV1dwidY1Ebx", 57, "垄断资本主义的发展", 26, 0, 1]]], ["2027-01-18", "马原", 26, [["BV1dwidY1Ebx", 58, "随堂练习-垄断资本主义的发展", 3, 0, 1], ["BV1dwidY1Ebx", 59, "资本主义的发展及其趋势", 21, 0, 1], ["BV1dwidY1Ebx", 60, "随堂练习-资本主义的发展及其趋势", 2, 0, 1]]], ["2027-01-19", "马原", 31, [["BV1dwidY1Ebx", 61, "社会主义五百年的历史进程", 20, 0, 1], ["BV1dwidY1Ebx", 62, "随堂练习-社会主义五百年的历史进程", 3, 0, 1], ["BV1dwidY1Ebx", 63, "科学社会主义基本原则", 8, 0, 1]]], ["2027-01-20", "马原", 18, [["BV1dwidY1Ebx", 64, "随堂练习-科学社会主义基本原则", 2, 0, 1], ["BV1dwidY1Ebx", 65, "在实践中探索社会主义的发展规律", 16, 0, 1]]], ["2027-01-21", "马原", 36, [["BV1dwidY1Ebx", 66, "共产主义崇高理想及其最终实现", 18, 0, 1], ["BV1dwidY1Ebx", 67, "随堂练习-共产主义崇高理想及其最终实现", 5, 0, 1], ["BV1dwidY1Ebx", 68, "主观题核心考点-带背", 13, 0, 1]]], ["2027-01-22", "史纲", 43, [["BV1TnYr62E3N", 1, "1.鸦片战争前后的中国和世界", 18, 0, 1], ["BV1TnYr62E3N", 2, "2西方列强对中国的侵略", 25, 1, 2]]], ["2027-01-23", "史纲", 21, [["BV1TnYr62E3N", 2, "2西方列强对中国的侵略", 21, 2, 2]]], ["2027-01-24", "史纲", 20, [["BV1TnYr62E3N", 3, "3反抗外国武装侵略的斗争", 9, 0, 1], ["BV1TnYr62E3N", 4, "4反侵略战争的失败与民族意识的觉醒", 11, 0, 1]]], ["2027-01-25", "史纲", 26, [["BV1TnYr62E3N", 5, "5.太平天国运动的起落", 26, 0, 1]]], ["2027-01-26", "史纲", 25, [["BV1TnYr62E3N", 6, "6.练习", 4, 0, 1], ["BV1TnYr62E3N", 7, "7洋务运动的兴衰", 21, 0, 1]]], ["2027-01-27", "史纲", 4, [["BV1TnYr62E3N", 8, "8.练习", 4, 0, 1]]], ["2027-01-28", "史纲", 52, [["BV1TnYr62E3N", 9, "9.维新运动的兴起和天折", 27, 0, 1], ["BV1TnYr62E3N", 10, "10.举起近代民族民主革命的旗帜", 25, 1, 2]]], ["2027-01-29", "史纲", 16, [["BV1TnYr62E3N", 10, "10.举起近代民族民主革命的旗帜", 16, 2, 2]]], ["2027-01-30", "史纲", 48, [["BV1TnYr62E3N", 11, "11.辛亥革命与中华民国的建立", 21, 0, 1], ["BV1TnYr62E3N", 12, "12.辛亥革命与中华民国的建立", 27, 0, 1]]], ["2027-01-31", "史纲", 32, [["BV1TnYr62E3N", 13, "13.新文化运动和五四运动", 32, 0, 1]]], ["2027-02-01", "史纲", 42, [["BV1TnYr62E3N", 14, "14.新文化运动和五四运动", 17, 0, 1], ["BV1TnYr62E3N", 15, "15.新文化运动和五四运动", 25, 1, 2]]], ["2027-02-02", "史纲", 16, [["BV1TnYr62E3N", 15, "15.新文化运动和五四运动", 16, 2, 2]]], ["2027-02-03", "史纲", 27, [["BV1TnYr62E3N", 16, "16练习", 2, 0, 1], ["BV1TnYr62E3N", 17, "17.中国共产党对革命新道路的艰苦探索", 25, 1, 2]]], ["2027-02-04", "史纲", 25, [["BV1TnYr62E3N", 17, "17.中国共产党对革命新道路的艰苦探索", 25, 2, 2]]], ["2027-02-05", "史纲", 26, [["BV1TnYr62E3N", 17, "17.中国共产党对革命新道路的艰苦探索", 1, 3, 2], ["BV1TnYr62E3N", 18, "18.中国革命在曲折中前进", 25, 0, 1]]], ["2027-02-06", "史纲", 15, [["BV1TnYr62E3N", 19, "19.日本发动企图灭亡中国的侵略战争", 15, 0, 1]]], ["2027-02-07", "史纲", 43, [["BV1TnYr62E3N", 20, "20.中国人民奋起抗击日本侵略者", 21, 0, 1], ["BV1TnYr62E3N", 21, "21.抗日战争的正面战场", 22, 0, 1]]], ["2027-02-08", "史纲", 27, [["BV1TnYr62E3N", 22, "22.中国共产党成为抗日战争的中流砥柱", 27, 0, 1]]], ["2027-02-09", "史纲", 28, [["BV1TnYr62E3N", 23, "23.抗日战争的胜利和意义", 14, 0, 1], ["BV1TnYr62E3N", 24, "24.争取和平民主到进行自卫战争", 14, 0, 1]]], ["2027-02-10", "史纲", 25, [["BV1TnYr62E3N", 25, "25.全国解放战争的发展和第二条战线的形成", 25, 0, 1]]], ["2027-02-11", "史纲", 31, [["BV1TnYr62E3N", 26, "26.中国共产党与民主党派的团结合作", 7, 0, 1], ["BV1TnYr62E3N", 27, "27.建立人民民主专政的新中国", 24, 0, 1]]], ["2027-02-12", "公共行政学", 25, [["BV1Q8yAzsEVD", 1, "教材精讲班-任浩然1", 25, 0, 1]]], ["2027-02-13", "公共行政学", 9, [["BV1Q8yAzsEVD", 2, "教材精讲班-任浩然2", 9, 0, 1]]], ["2027-02-14", "公共行政学", 29, [["BV1Q8yAzsEVD", 3, "教材精讲班-任浩然3", 29, 0, 1]]], ["2027-02-15", "公共行政学", 50, [["BV1Q8yAzsEVD", 4, "教材精讲班-任浩然4", 28, 0, 1], ["BV1Q8yAzsEVD", 5, "教材精讲班-任浩然5", 22, 0, 1]]], ["2027-02-16", "公共行政学", 15, [["BV1Q8yAzsEVD", 6, "教材精讲班-任浩然6", 15, 0, 1]]], ["2027-02-17", "公共行政学", 29, [["BV1Q8yAzsEVD", 7, "教材精讲班-任浩然7", 29, 0, 1]]], ["2027-02-18", "公共行政学", 18, [["BV1Q8yAzsEVD", 8, "教材精讲班-任浩然8", 18, 0, 1]]], ["2027-02-19", "公共行政学", 20, [["BV1Q8yAzsEVD", 9, "教材精讲班-任浩然9", 20, 0, 1]]], ["2027-02-20", "公共行政学", 22, [["BV1Q8yAzsEVD", 10, "教材精讲班-任浩然10", 22, 0, 1]]], ["2027-02-21", "公共行政学", 28, [["BV1Q8yAzsEVD", 11, "教材精讲班-任浩然11", 28, 0, 1]]], ["2027-02-22", "公共行政学", 27, [["BV1Q8yAzsEVD", 12, "教材精讲班-任浩然12", 27, 0, 1]]], ["2027-02-23", "公共行政学", 34, [["BV1Q8yAzsEVD", 13, "教材精讲班-任浩然13", 17, 0, 1], ["BV1Q8yAzsEVD", 14, "教材精讲班-任浩然14", 17, 0, 1]]], ["2027-02-24", "公共行政学", 21, [["BV1Q8yAzsEVD", 15, "教材精讲班-任浩然15", 21, 0, 1]]], ["2027-02-25", "公共行政学", 26, [["BV1Q8yAzsEVD", 16, "教材精讲班-任浩然16", 26, 0, 1]]], ["2027-02-26", "公共行政学", 10, [["BV1Q8yAzsEVD", 17, "教材精讲班-任浩然17", 10, 0, 1]]], ["2027-02-27", "公共行政学", 7, [["BV1Q8yAzsEVD", 18, "教材精讲班-任浩然18", 7, 0, 1]]], ["2027-02-28", "公共行政学", 12, [["BV1Q8yAzsEVD", 19, "教材精讲班-任浩然19", 12, 0, 1]]], ["2027-03-01", "公共行政学", 13, [["BV1Q8yAzsEVD", 20, "教材精讲班-任浩然20", 13, 0, 1]]], ["2027-03-02", "公共行政学", 25, [["BV1Q8yAzsEVD", 21, "教材精讲班-任浩然21", 25, 0, 1]]], ["2027-03-03", "公共行政学", 39, [["BV1Q8yAzsEVD", 22, "教材精讲班-任浩然22", 23, 0, 1], ["BV1Q8yAzsEVD", 23, "教材精讲班-任浩然23", 16, 0, 1]]], ["2027-03-04", "公共行政学", 18, [["BV1Q8yAzsEVD", 24, "教材精讲班-任浩然24", 18, 0, 1]]], ["2027-03-05", "公共行政学", 20, [["BV1Q8yAzsEVD", 25, "教材精讲班-任浩然25", 20, 0, 1]]], ["2027-03-06", "公共行政学", 10, [["BV1Q8yAzsEVD", 26, "教材精讲班-任浩然52", 10, 0, 1]]], ["2027-03-07", "中国行政史", 25, [["BV1fh1eYUEqg", 1, "中国行政史1", 25, 1, 2]]], ["2027-03-08", "中国行政史", 25, [["BV1fh1eYUEqg", 1, "中国行政史1", 25, 2, 2]]], ["2027-03-09", "中国行政史", 12, [["BV1fh1eYUEqg", 1, "中国行政史1", 12, 3, 2]]], ["2027-03-10", "中国行政史", 25, [["BV1fh1eYUEqg", 2, "中国行政史2", 25, 1, 4]]], ["2027-03-11", "中国行政史", 50, [["BV1fh1eYUEqg", 2, "中国行政史2", 25, 2, 4], ["BV1fh1eYUEqg", 2, "中国行政史2", 25, 3, 4]]], ["2027-03-12", "中国行政史", 25, [["BV1fh1eYUEqg", 2, "中国行政史2", 25, 4, 4]]], ["2027-03-13", "中国行政史", 6, [["BV1fh1eYUEqg", 2, "中国行政史2", 6, 5, 4]]], ["2027-03-14", "中国行政史", 25, [["BV1fh1eYUEqg", 3, "中国行政史3", 25, 1, 4]]], ["2027-03-15", "中国行政史", 25, [["BV1fh1eYUEqg", 3, "中国行政史3", 25, 2, 4]]], ["2027-03-16", "中国行政史", 25, [["BV1fh1eYUEqg", 3, "中国行政史3", 25, 3, 4]]], ["2027-03-17", "中国行政史", 25, [["BV1fh1eYUEqg", 3, "中国行政史3", 25, 4, 4]]], ["2027-03-18", "中国行政史", 11, [["BV1fh1eYUEqg", 3, "中国行政史3", 11, 5, 4]]], ["2027-03-19", "中国行政史", 50, [["BV1fh1eYUEqg", 4, "中国行政史4", 25, 1, 5], ["BV1fh1eYUEqg", 4, "中国行政史4", 25, 2, 5]]], ["2027-03-20", "中国行政史", 25, [["BV1fh1eYUEqg", 4, "中国行政史4", 25, 3, 5]]], ["2027-03-21", "中国行政史", 25, [["BV1fh1eYUEqg", 4, "中国行政史4", 25, 4, 5]]], ["2027-03-22", "中国行政史", 19, [["BV1fh1eYUEqg", 4, "中国行政史4", 19, 5, 5]]], ["2027-03-23", "中国行政史", 25, [["BV1fh1eYUEqg", 5, "中国行政史5", 25, 1, 4]]], ["2027-03-24", "中国行政史", 25, [["BV1fh1eYUEqg", 5, "中国行政史5", 25, 2, 4]]], ["2027-03-25", "中国行政史", 25, [["BV1fh1eYUEqg", 5, "中国行政史5", 25, 3, 4]]], ["2027-03-26", "中国行政史", 25, [["BV1fh1eYUEqg", 5, "中国行政史5", 25, 4, 4]]], ["2027-03-27", "中国行政史", 26, [["BV1fh1eYUEqg", 5, "中国行政史5", 1, 5, 4], ["BV1fh1eYUEqg", 6, "中国行政史6", 25, 1, 5]]], ["2027-03-28", "中国行政史", 25, [["BV1fh1eYUEqg", 6, "中国行政史6", 25, 2, 5]]], ["2027-03-29", "中国行政史", 25, [["BV1fh1eYUEqg", 6, "中国行政史6", 25, 3, 5]]], ["2027-03-30", "中国行政史", 25, [["BV1fh1eYUEqg", 6, "中国行政史6", 25, 4, 5]]], ["2027-03-31", "中国行政史", 23, [["BV1fh1eYUEqg", 6, "中国行政史6", 23, 5, 5]]]];
+const PW = {"r2": [["2027-04-12", "00319 行政组织理论", "BV17TxPzsEbT", 1, 2, 152], ["2027-04-19", "00319 行政组织理论", "BV17TxPzsEbT", 3, 4, 159], ["2027-04-26", "00319 行政组织理论", "BV17TxPzsEbT", 5, 6, 145], ["2027-05-03", "00319 行政组织理论", "BV17TxPzsEbT", 7, 7, 123], ["2027-05-10", "00319 行政组织理论", "BV17TxPzsEbT", 8, 9, 215], ["2027-05-17", "00319 行政组织理论", "BV17TxPzsEbT", 10, 11, 178], ["2027-05-24", "00261 行政法学", "BV1PHsmehE1V", 1, 2, 174], ["2027-05-31", "00261 行政法学", "BV1PHsmehE1V", 3, 5, 190], ["2027-06-07", "00261 行政法学", "BV1PHsmehE1V", 6, 7, 272], ["2027-06-14", "00261 行政法学", "BV1PHsmehE1V", 8, 9, 173], ["2027-06-21", "00261 行政法学", "BV1PHsmehE1V", 10, 12, 260], ["2027-06-28", "00261 行政法学", "BV1PHsmehE1V", 13, 14, 231], ["2027-07-05", "13709 国际政治学概论", "BV1AukszaECg", 1, 2, 46], ["2027-07-12", "13709 国际政治学概论", "BV1AukszaECg", 3, 3, 16], ["2027-07-19", "13709 国际政治学概论", "BV1AukszaECg", 4, 4, 19], ["2027-07-26", "13709 国际政治学概论", "BV1AukszaECg", 5, 6, 50], ["2027-08-02", "13709 国际政治学概论", "BV1AukszaECg", 7, 8, 30], ["2027-08-09", "13709 国际政治学概论", "BV1AukszaECg", 9, 9, 17], ["2027-08-16", "13000 英语（专升本）", "BV1Rnud6zEne", 1, 4, 132], ["2027-08-23", "13000 英语（专升本）", "BV1Rnud6zEne", 5, 8, 79], ["2027-08-30", "13000 英语（专升本）", "BV1Rnud6zEne", 9, 13, 115], ["2027-09-06", "13000 英语（专升本）", "BV1Rnud6zEne", 14, 17, 99], ["2027-09-13", "13000 英语（专升本）", "BV1Rnud6zEne", 18, 21, 89], ["2027-09-20", "13000 英语（专升本）", "BV1Rnud6zEne", 22, 25, 111], ["2027-09-27", "13000 英语（专升本）", "BV1Rnud6zEne", 26, 30, 169], ["2027-10-04", "13000 英语（专升本）", "BV1Rnud6zEne", 31, 34, 126], ["2027-10-11", "13000 英语（专升本）", "BV1Rnud6zEne", 35, 38, 147]], "r3": [["2027-10-25", "10999 公共政策分析", "BV1BXrNB2Eqs", 1, 1, 9], ["2027-11-01", "10999 公共政策分析", "BV1BXrNB2Eqs", 2, 2, 39], ["2027-11-08", "10999 公共政策分析", "BV1BXrNB2Eqs", 3, 3, 29], ["2027-11-15", "10999 公共政策分析", "BV1BXrNB2Eqs", 4, 4, 46], ["2027-11-22", "10999 公共政策分析", "BV1BXrNB2Eqs", 5, 7, 47], ["2027-11-29", "10999 公共政策分析", "BV1BXrNB2Eqs", 8, 8, 17], ["2027-12-06", "10999 公共政策分析", "BV1BXrNB2Eqs", 9, 9, 36], ["2027-12-13", "10999 公共政策分析", "BV1BXrNB2Eqs", 10, 10, 12], ["2027-12-20", "03450 公共部门人力资源管理", "BV1ZE13zZEZg", 1, 1, 26], ["2027-12-27", "03450 公共部门人力资源管理", "BV1ZE13zZEZg", 2, 2, 8], ["2028-01-03", "03450 公共部门人力资源管理", "BV1ZE13zZEZg", 3, 4, 39], ["2028-01-10", "03450 公共部门人力资源管理", "BV1ZE13zZEZg", 5, 5, 14], ["2028-01-17", "03450 公共部门人力资源管理", "BV1ZE13zZEZg", 6, 6, 17], ["2028-01-24", "03450 公共部门人力资源管理", "BV1ZE13zZEZg", 7, 8, 56], ["2028-01-31", "03450 公共部门人力资源管理", "BV1ZE13zZEZg", 9, 9, 24], ["2028-02-07", "03450 公共部门人力资源管理", "BV1ZE13zZEZg", 10, 10, 15], ["2028-02-14", "14660 政治学原理", "BV1mvXpBGExH", 4, 4, 0], ["2028-02-21", "14660 政治学原理", "BV1mvXpBGExH", 1, 1, 61], ["2028-02-28", "14660 政治学原理", "BV1mvXpBGExH", 2, 2, 40], ["2028-03-06", "14660 政治学原理", "BV1mvXpBGExH", 4, 4, 0], ["2028-03-13", "14660 政治学原理", "BV1mvXpBGExH", 4, 4, 0], ["2028-03-20", "14660 政治学原理", "BV1mvXpBGExH", 3, 3, 10], ["2028-03-27", "14660 政治学原理", "BV1mvXpBGExH", 4, 4, 53], ["2028-04-03", "14660 政治学原理", "BV1mvXpBGExH", 4, 4, 0]], "r4": [["2028-04-10", "15040 习近平新时代中国特色社会主义思想概论", "BV1Vht36fEao", 1, 1, 12], ["2028-04-17", "15040 习近平新时代中国特色社会主义思想概论", "BV1Vht36fEao", 2, 2, 26], ["2028-04-24", "15040 习近平新时代中国特色社会主义思想概论", "BV1Vht36fEao", 3, 4, 25], ["2028-05-01", "15040 习近平新时代中国特色社会主义思想概论", "BV1Vht36fEao", 5, 5, 10], ["2028-05-08", "15040 习近平新时代中国特色社会主义思想概论", "BV1Vht36fEao", 6, 6, 15], ["2028-05-15", "15040 习近平新时代中国特色社会主义思想概论", "BV1Vht36fEao", 7, 7, 22], ["2028-05-22", "15040 习近平新时代中国特色社会主义思想概论", "BV1Vht36fEao", 8, 8, 15], ["2028-05-29", "15040 习近平新时代中国特色社会主义思想概论", "BV1Vht36fEao", 9, 10, 43], ["2028-06-05", "15040 习近平新时代中国特色社会主义思想概论", "BV1Vht36fEao", 11, 11, 11], ["2028-06-12", "15040 习近平新时代中国特色社会主义思想概论", "BV1Vht36fEao", 12, 12, 35], ["2028-06-19", "15040 习近平新时代中国特色社会主义思想概论", "BV1Vht36fEao", 13, 13, 35], ["2028-06-26", "15040 习近平新时代中国特色社会主义思想概论", "BV1Vht36fEao", 14, 15, 62], ["2028-07-03", "15040 习近平新时代中国特色社会主义思想概论", "BV1Vht36fEao", 16, 16, 12], ["2028-07-10", "15040 习近平新时代中国特色社会主义思想概论", "BV1Vht36fEao", 17, 17, 45], ["2028-07-17", "05722 公共经济学", "BV1uZ421g7eS", 3, 3, 0], ["2028-07-24", "05722 公共经济学", "BV1uZ421g7eS", 3, 3, 0], ["2028-07-31", "05722 公共经济学", "BV1uZ421g7eS", 1, 1, 150], ["2028-08-07", "05722 公共经济学", "BV1uZ421g7eS", 3, 3, 0], ["2028-08-14", "05722 公共经济学", "BV1uZ421g7eS", 3, 3, 0], ["2028-08-21", "05722 公共经济学", "BV1uZ421g7eS", 3, 3, 0], ["2028-08-28", "05722 公共经济学", "BV1uZ421g7eS", 2, 2, 143], ["2028-09-04", "05722 公共经济学", "BV1uZ421g7eS", 3, 3, 0], ["2028-09-11", "05722 公共经济学", "BV1uZ421g7eS", 3, 3, 0], ["2028-09-18", "05722 公共经济学", "BV1uZ421g7eS", 3, 3, 0], ["2028-09-25", "05722 公共经济学", "BV1uZ421g7eS", 3, 3, 0], ["2028-10-02", "05722 公共经济学", "BV1uZ421g7eS", 3, 3, 143], ["2028-10-09", "05722 公共经济学", "BV1uZ421g7eS", 3, 3, 0], ["2028-10-16", "05722 公共经济学", "BV1uZ421g7eS", 3, 3, 0]]};
+const COURSES = [["15044 马克思主义基本原理", "马原", "BV1dwidY1Ebx", 1, "尚考通 68 集", "约 640 分钟", "《马克思主义基本原理（2023年版）》高等教育出版社", "公共课"], ["07816 公共行政学", "公共行政学", "BV1Q8yAzsEVD", 1, "任浩然 教材精讲班 P1–P26", "约 500 分钟", "《公共行政学（2023年版）》中国人民大学出版社 杨宏山", "核心"], ["15043 中国近现代史纲要", "史纲", "BV1TnYr62E3N", 1, "王然 27 集精讲", "约 600 分钟", "《中国近现代史纲要（2023年版）》高等教育出版社", "公共课"], ["00322 中国行政史", "中国行政史", "BV1fh1eYUEqg", 1, "捕鱼武陵 6 集完整", "约 625 分钟", "《中国行政史》外研社 虞崇胜（2012）", "选考"], ["00319 行政组织理论", "行政组织理论", "BV17TxPzsEbT", 2, "捕鱼武陵 11 集", "约 970 分钟", "《行政组织理论（2019年版）》高等教育出版社 倪星", "选考"], ["00261 行政法学", "行政法学", "BV1PHsmehE1V", 2, "捕鱼武陵 14 集含串讲", "约 1300 分钟", "《行政法学（2023年版）》北京大学出版社 湛中乐", "核心"], ["13709 国际政治学概论", "国际政治学", "BV1AukszaECg", 2, "乐乐 9 集教材精讲", "约 180 分钟", "《国际政治学概论（第6版）》上海人民 李少军", "选考"], ["13000 英语（专升本）", "英语", "BV1Rnud6zEne", 2, "王然 38 集精讲+随堂练", "约 1080 分钟", "《英语（专升本）》外研社 韩宝成/罗凯洲 2026 版", "公共课"], ["10999 公共政策分析", "公共政策", "BV1BXrNB2Eqs", 3, "尚德 10 集精讲", "约 235 分钟", "《公共政策分析（2023年版）》中国人民大学出版社 傅广宛", "核心"], ["03450 公共部门人力资源管理", "人力资源", "BV1ZE13zZEZg", 3, "乐乐 10 集精讲", "约 200 分钟", "《人力资源管理》中山大学 王国颖/陈天祥（第5版）", "核心"], ["14660 政治学原理", "政治学", "BV1mvXpBGExH", 3, "4 集完整", "约 165 分钟", "《政治学原理（2023年版）》中国人民大学出版社 周光辉", "核心"], ["15040 习近平新时代中国特色社会主义思想概论", "习概", "BV1Vht36fEao", 4, "Koala学长 17 集", "约 370 分钟", "《习近平新时代中国特色社会主义思想概论》高等教育出版社 2023", "公共课"], ["05722 公共经济学", "公共经济", "BV1uZ421g7eS", 4, "3 集精讲全集", "约 440 分钟", "《公共经济学》机械工业出版社 华民（2007）", "核心"]];
+
+const CREDITS = {
+  '15044': 3, '07816': 4, '15043': 3, '00322': 5,
+  '00319': 4, '00261': 5, '13709': 5, '13000': 7,
+  '10999': 6, '03450': 6, '14660': 6, '15040': 3, '05722': 5
+};
+
+const DATES = [
+  { id:'d1', start:'2026-12-29', end:'2027-01-10', label:'2026-12-29 ~ 2027-01-10', title:'考前准备：证件照、报名指南与教材', desc:'准备 2 吋证件照（浅蓝底 jpg 480×640，3:4）、本人常用手机号；上 zk.zjzs.net 看一遍《报名指南》；买第 1 期教材。', portal:'https://zk.zjzs.net' },
+  { id:'d2', start:'2027-01-11', end:'2027-01-13', label:'2027-01-11 08:30 ~ 01-13 16:30', title:'首考生注册（仅 3 天）', desc:'填个人信息、上传照片、等待审核；若审核不通过按意见及时重传。', portal:'https://zk.zjzs.net' },
+  { id:'d3', start:'2027-01-13', end:'2027-01-15', label:'审核通过 ~ 2027-01-15 16:30', title:'第 1 期选课缴费（200 元）', desc:'报考 4 门共 200 元（50×4），逾期不补报。', portal:'https://zk.zjzs.net' },
+  { id:'d4', start:'2027-04-03', end:'2027-04-09', label:'2027-04-03 前后', title:'打印准考证', desc:'考前一周登录 zk.zjzs.net 打印准考证，确认宁波考点与考场。', portal:'https://zk.zjzs.net' },
+  { id:'d5', start:'2027-04-10', end:'2027-04-11', label:'2027-04-10（六）– 04-11（日）', title:'第 1 期正式考试', desc:'4/10 上午马原、下午公共行政学；4/11 上午史纲、下午中国行政史。' },
+  { id:'d6', start:'2027-05-20', end:'2027-05-31', label:'2027-05 下旬', title:'查询第 1 期成绩', desc:'考后约 20 个工作日开放查分，60 分即过。', portal:'https://zk.zjzs.net' },
+  { id:'d7', start:'2027-07-06', end:'2027-07-10', label:'2027-07 上旬', title:'报考第 2 期（10 月考期）', desc:'参考 7/6 8:30 ~ 7/10 16:30，登录省考试院选课缴费。', portal:'https://zk.zjzs.net' },
+  { id:'d8', start:'2028-09-01', end:'2029-03-31', label:'2028-09 ~ 2029-03', title:'10197 毕业论文报名与答辩', desc:'缴纳 350 元 → 分配导师 → 撰写修改 → 论文答辩。', portal:'https://jxjy.zjgsu.edu.cn/main.htm' },
+  { id:'d9', start:'2028-12-01', end:'2029-06-30', label:'2028-12（最快）/ 2029-06', title:'申请本科毕业', desc:'提交全部合格成绩 + 论文成绩 + 学信网可查的专科毕业证。', portal:'https://zk.zjzs.net' }
+];
+
+const EXAM_ROUNDS = [
+  {
+    id:'r1', badge:'① 2027-04-10 / 11', reg:'报名窗口：2027-01-11 8:30 ~ 01-15 16:30', credits:'15 学分',
+    slots:[
+      ['4/10 上午','15044 马克思主义基本原理 (3)','brand'],
+      ['4/10 下午','07816 公共行政学 (4)','brand'],
+      ['4/11 上午','15043 中国近现代史纲要 (3)','brand'],
+      ['4/11 下午','00322 中国行政史 (5)','brand']
+    ]
+  },
+  {
+    id:'r2', badge:'② 2027-10-23 / 24', reg:'报名窗口：2027-07 上旬（参考）', credits:'21 学分',
+    slots:[
+      ['10/23 上午','00319 行政组织理论 (4)','brand'],
+      ['10/23 下午','00261 行政法学 (5)','brand'],
+      ['10/24 上午','13709 国际政治学概论 (5)','brand'],
+      ['10/24 下午','13000 英语（专升本）(7)','brand']
+    ]
+  },
+  {
+    id:'r3', badge:'③ 2028-04 中旬', reg:'报名窗口：2028-01 中旬（参考）', credits:'18 学分',
+    slots:[
+      ['D1 下午','10999 公共政策分析 (6)','brand'],
+      ['D2 上午','03450 公共部门人力资源管理 (6)','brand'],
+      ['D2 下午','14660 政治学原理 (6)','brand']
+    ]
+  },
+  {
+    id:'r4', badge:'④ 2028-10 下旬', reg:'报名窗口：2028-07 上旬（参考）', credits:'19 学分',
+    slots:[
+      ['D1 下午','15040 习近平新时代中国特色社会主义思想概论 (3)','brand'],
+      ['D2 下午','05722 公共经济学 (5)','brand'],
+      ['实践课','14833 社会调查分析与实践 (6) · 14834 行政实务智能化 (5)','purple']
+    ]
+  },
+  {
+    id:'thesis', badge:'收尾 · 毕业论文', reg:'2028-09 ~ 2029-03', credits:'—',
+    slots:[
+      ['论文','10197 行政管理毕业论文（350 元）→ 导师指导 → 答辩','amber']
+    ]
+  },
+  {
+    id:'grad', badge:'毕业申请', reg:'2028-12（最快）或 2029-06', credits:'合计 73 学分',
+    slots:[
+      ['拿证','全部成绩合格 + 毕业论文 + 学信网可查的专科毕业证（硬性条件）','brand']
+    ]
+  }
+];
+
+/* ---------- Storage (100% compatible with zikao_plan_v3) ---------- */
+const KEY = 'zikao_plan_v3';
+const META_KEY = 'zikao_plan_meta_v1';
+
+let state = {};
+let meta = { subs:{}, milestones:{}, notes:{} };
+
+try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ state = {}; }
+try {
+  const m = JSON.parse(localStorage.getItem(META_KEY) || '{}') || {};
+  meta = { subs: m.subs || {}, milestones: m.milestones || {}, notes: m.notes || {} };
+} catch(e){ meta = { subs:{}, milestones:{}, notes:{} }; }
+
+function saveState(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+function saveMeta(){ try { localStorage.setItem(META_KEY, JSON.stringify(meta)); } catch(e){} }
+
+/* ---------- Helpers ---------- */
+const WK = ['周日','周一','周二','周三','周四','周五','周六'];
+function ymd(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function parseYmd(s){ return new Date(s + 'T00:00:00'); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function diffDays(aStr, bStr){
+  const a = parseYmd(aStr), b = parseYmd(bStr);
+  return Math.round((b - a) / 86400000);
+}
+function todayStr(){ return ymd(new Date()); }
+function fmtShortDate(s){
+  const d = parseYmd(s);
+  return `${d.getMonth()+1}月${d.getDate()}日`;
+}
+function fmtMMDD(s){
+  const d = parseYmd(s);
+  return `${d.getMonth()+1}/${d.getDate()}`;
+}
+function biliUrl(bv, page, seg, segs){
+  let u = `https://www.bilibili.com/video/${bv}?p=${page}`;
+  if(segs > 1 && seg > 1) u += `&t=${(seg - 1) * 25 * 60}`;
+  return u;
+}
+
+/* ---------- App State ---------- */
+const P1_MAP = new Map(P1.map((d, idx) => [d[0], idx]));
+let activeTab = 'today';
+let focusIdx = resolveDefaultFocusIdx();
+let planRound = 'r1';
+let planSearch = '';
+let planStatus = 'all';
+let planCourse = 'all';
+let planExpandAll = false;
+let coursesSubTab = 'list';
+const openedLinks = new Set();
+
+/* Timer State */
+let timerPreset = 'video'; // 'video' | 'quiz' | 'pomo'
+let timerTotalSec = 25 * 60;
+let timerRemainSec = 25 * 60;
+let timerRunning = false;
+let timerHandle = null;
+
+function resolveDefaultFocusIdx(){
+  const t = todayStr();
+  if(P1_MAP.has(t)) return P1_MAP.get(t);
+  if(t < P1[0][0]) return 0;
+  // Find first unfinished in P1
+  const firstUndone = P1.findIndex(d => !state['p1-' + d[0]]);
+  if(firstUndone >= 0) return firstUndone;
+  return P1.length - 1;
+}
+
+function getTargetVideoMinutes(){
+  const d = P1[focusIdx];
+  return d ? Math.max(5, d[2]) : 25;
+}
+
+function resetTimerForDay(preset){
+  stopTimer();
+  timerPreset = preset || 'video';
+  const mins = timerPreset === 'quiz' ? 10 : (timerPreset === 'pomo' ? 25 : getTargetVideoMinutes());
+  timerTotalSec = mins * 60;
+  timerRemainSec = timerTotalSec;
+}
+
+function stopTimer(){
+  timerRunning = false;
+  if(timerHandle){ clearInterval(timerHandle); timerHandle = null; }
+}
+
+function playChime(){
+  try{
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [523.25, 659.25, 783.99].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.14);
+      gain.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + i * 0.14 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.14 + 0.45);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + i * 0.14);
+      osc.stop(ctx.currentTime + i * 0.14 + 0.5);
+    });
+  }catch(e){}
+}
+
+function toggleTimer(){
+  if(timerRunning){
+    stopTimer();
+    updateTimerDOM();
+    return;
+  }
+  if(timerRemainSec <= 0) timerRemainSec = timerTotalSec;
+  timerRunning = true;
+  updateTimerDOM();
+  timerHandle = setInterval(() => {
+    timerRemainSec = Math.max(0, timerRemainSec - 1);
+    updateTimerDOM();
+    if(timerRemainSec <= 0){
+      stopTimer();
+      playChime();
+      showToast(timerPreset === 'quiz' ? '10 分钟刷题时间到' : '本段专注计时完成');
+      updateTimerDOM();
+    }
+  }, 1000);
+}
+
+function fmtClock(sec){
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+}
+
+function updateTimerDOM(){
+  const cl = document.getElementById('timer-clock');
+  const btn = document.getElementById('timer-toggle');
+  if(cl){
+    cl.textContent = fmtClock(timerRemainSec);
+    cl.classList.toggle('running', timerRunning);
+  }
+  if(btn){
+    btn.textContent = timerRunning ? '暂停' : (timerRemainSec < timerTotalSec && timerRemainSec > 0 ? '继续' : '开始');
+  }
+}
+
+/* ---------- Toast & Modal ---------- */
+let toastT = null;
+function showToast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+let modalConfirmCb = null;
+function openModal(title, desc, okText, cb){
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-desc').textContent = desc;
+  document.getElementById('modal-ok').textContent = okText;
+  modalConfirmCb = cb;
+  document.getElementById('modal-mask').classList.add('show');
+}
+function closeModal(){
+  document.getElementById('modal-mask').classList.remove('show');
+  modalConfirmCb = null;
+}
+document.getElementById('modal-cancel').onclick = closeModal;
+document.getElementById('modal-mask').onclick = e => { if(e.target.id === 'modal-mask') closeModal(); };
+document.getElementById('modal-ok').onclick = () => { const fn = modalConfirmCb; closeModal(); if(fn) fn(); };
+
+/* ---------- Metrics & Stats ---------- */
+function getStats(){
+  let p1Done = 0, p1MinDone = 0, p1MinTot = 0;
+  P1.forEach(d => {
+    p1MinTot += d[2];
+    if(state['p1-' + d[0]]){ p1Done++; p1MinDone += d[2]; }
+  });
+  let pwDone = 0, pwTot = 0, pwMinDone = 0, pwMinTot = 0;
+  const rStats = { r1: { done: p1Done, tot: P1.length } };
+  [['r2','p2'], ['r3','p3'], ['r4','p4']].forEach(([rk, pk]) => {
+    let c = 0;
+    PW[rk].forEach(r => {
+      pwTot++; pwMinTot += r[5];
+      if(state[pk + '-' + r[0]]){ c++; pwDone++; pwMinDone += r[5]; }
+    });
+    rStats[rk] = { done: c, tot: PW[rk].length };
+  });
+
+  // Streak ending at today (or yesterday if today not done yet)
+  const t = todayStr();
+  let streak = 0;
+  let curIdx = P1_MAP.has(t) ? P1_MAP.get(t) : -1;
+  if(curIdx >= 0){
+    if(!state['p1-' + P1[curIdx][0]] && curIdx > 0 && state['p1-' + P1[curIdx - 1][0]]){
+      curIdx--;
+    }
+    while(curIdx >= 0 && state['p1-' + P1[curIdx][0]]){
+      streak++; curIdx--;
+    }
+  } else {
+    // Count trailing completed streak in P1
+    for(let i = P1.length - 1; i >= 0; i--){
+      if(state['p1-' + P1[i][0]]) streak++;
+      else if(streak > 0) break;
+    }
+  }
+
+  const msDone = DATES.filter(m => meta.milestones[m.id]).length;
+  const overdueIdxs = [];
+  P1.forEach((d, idx) => {
+    if(d[0] < t && !state['p1-' + d[0]]) overdueIdxs.push(idx);
+  });
+
+  const daysToExam = diffDays(t, '2027-04-10');
+  const daysToReg = diffDays(t, '2027-01-11');
+
+  return {
+    p1Done, p1Tot: P1.length, p1Pct: Math.round(p1Done / P1.length * 100),
+    pwDone, pwTot,
+    allDone: p1Done + pwDone, allTot: P1.length + pwTot,
+    minDone: p1MinDone + pwMinDone, minTot: p1MinTot + pwMinTot,
+    rStats, streak, msDone, msTot: DATES.length,
+    overdueIdxs, daysToExam, daysToReg
+  };
+}
+
+function getCourseProgress(course){
+  const [full, short, bv, round] = course;
+  if(round === 1){
+    const days = P1.filter(d => d[1] === short);
+    const done = days.filter(d => state['p1-' + d[0]]).length;
+    return { done, tot: days.length, unit: '天' };
+  }
+  const rk = 'r' + round;
+  const pk = 'p' + round;
+  const rows = PW[rk].filter(r => r[1] === full);
+  const done = rows.filter(r => state[pk + '-' + r[0]]).length;
+  return { done, tot: rows.length, unit: '周' };
+}
+
+function updateChrome(){
+  const st = getStats();
+  const t = todayStr();
+  const todayDone = P1_MAP.has(t) && !!state['p1-' + t];
+
+  document.getElementById('rail-pct').textContent = st.p1Pct + '%';
+  document.getElementById('rail-bar').style.width = st.p1Pct + '%';
+  document.getElementById('rail-cnt').textContent = `${st.p1Done} / ${st.p1Tot} 天`;
+  document.getElementById('badge-plan').textContent = `${st.allDone}/${st.allTot}`;
+  document.getElementById('badge-today').textContent = todayDone ? '已打卡' : '待打卡';
+
+  const cdText = st.daysToExam > 0 ? `距首考 ${st.daysToExam} 天` : (st.daysToExam >= -1 ? '首考进行中' : '第 2 期备考');
+  document.getElementById('rail-exam').textContent = cdText;
+  document.getElementById('m-countdown').textContent = `${st.p1Done} / ${st.p1Tot} 天`;
+
+  const titles = { today:'今日执行', plan:'学习计划', courses:'课程与考期', guide:'指南与数据' };
+  document.getElementById('m-title').textContent = titles[activeTab] || '自考通关';
+
+  document.querySelectorAll('[data-tab]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === activeTab);
+  });
+  document.querySelectorAll('.view').forEach(v => {
+    v.classList.toggle('active', v.id === 'view-' + activeTab);
+  });
+}
+
+/* ---------- Render: VIEW 1 TODAY ---------- */
+function renderToday(){
+  const host = document.getElementById('view-today');
+  const st = getStats();
+  const t = todayStr();
+  const d = P1[focusIdx];
+  const dayKey = 'p1-' + d[0];
+  const dt = parseYmd(d[0]);
+  const isDone = !!state[dayKey];
+  const isActualToday = d[0] === t;
+  const isPast = d[0] < t;
+  const subs = meta.subs[dayKey] || {};
+  const noteVal = meta.notes[dayKey] || '';
+
+  // Determine next urgent milestone
+  const nextMs = DATES.find(m => !meta.milestones[m.id]);
+
+  // Countdown pills
+  const pills = [];
+  if(st.daysToReg > 0){
+    pills.push(`<span class="pill amber">距首考注册 ${st.daysToReg} 天</span>`);
+  } else if(t >= '2027-01-11' && t <= '2027-01-15' && !meta.milestones['d3']){
+    pills.push(`<span class="pill amber">报名缴费窗口进行中</span>`);
+  }
+  if(st.daysToExam > 0){
+    pills.push(`<span class="pill brand">距 4/10 开考 ${st.daysToExam} 天</span>`);
+  }
+  if(st.streak > 0){
+    pills.push(`<span class="pill">已连续 ${st.streak} 天</span>`);
+  }
+
+  // Catchup banner
+  let catchupHtml = '';
+  if(st.overdueIdxs.length > 0){
+    const firstOv = P1[st.overdueIdxs[0]];
+    const onEarliest = focusIdx === st.overdueIdxs[0];
+    catchupHtml = `
+      <div class="catchup-bar">
+        <div>前面还有 <strong>${st.overdueIdxs.length} 天</strong>待补（最早 ${fmtMMDD(firstOv[0])} ${esc(firstOv[1])}）</div>
+        ${onEarliest ? `<span class="mini-tag practice">正在补这天</span>` : `<button class="btn sm" id="btn-go-overdue">去补最早一天</button>`}
+      </div>`;
+  }
+
+  // Status tag for focused day
+  let dayTag = '';
+  if(isActualToday) dayTag = `<span class="mini-tag seg">今天</span>`;
+  else if(isPast && !isDone) dayTag = `<span class="mini-tag practice">待补</span>`;
+  else if(d[0] > t) dayTag = `<span class="mini-tag">提前学</span>`;
+
+  // Urgent flag on 1/11 or 1/15
+  let urgentHtml = '';
+  if(d[0] === '2027-01-11'){
+    urgentHtml = `<div class="urgent-banner"><span>今天 8:30 起首考生注册（zk.zjzs.net），1/15 16:30 前完成缴费 200 元</span><a class="btn sm" href="https://zk.zjzs.net" target="_blank" rel="noopener">去报名 ↗</a></div>`;
+  } else if(d[0] === '2027-01-15'){
+    urgentHtml = `<div class="urgent-banner"><span>今天 16:30 缴费截止，逾期不补报</span><a class="btn sm" href="https://zk.zjzs.net" target="_blank" rel="noopener">核对缴费 ↗</a></div>`;
+  }
+
+  // Video items
+  const vidsHtml = d[3].map((it, idx) => {
+    const [bv, page, title, min, seg, segs] = it;
+    const subChecked = isDone || !!subs[idx];
+    const isPractice = title.includes('随堂练习') || title.includes('练习');
+    const url = biliUrl(bv, page, seg, segs);
+    const linkId = `${dayKey}-${idx}`;
+    const segTotal = Math.max(seg, segs);
+    const segHint = (segs > 1 && seg > 0)
+      ? `<span class="mini-tag seg">第 ${seg}/${segTotal} 段${seg > 1 ? ` · 从 ${(seg-1)*25}′ 处起` : ''}</span>`
+      : '';
+    return `
+      <div class="vid-item ${subChecked ? 'checked' : ''}">
+        <input class="chk sub-chk" type="checkbox" data-sub="${idx}" ${subChecked ? 'checked' : ''} aria-label="完成 ${esc(title)}">
+        <div class="vid-body">
+          <div class="vid-title">${esc(title)}</div>
+          <div class="vid-sub">
+            <span class="mini-tag">P${page}</span>
+            <span>${min} 分钟</span>
+            ${isPractice ? `<span class="mini-tag practice">随堂练习</span>` : ''}
+            ${segHint}
+            ${openedLinks.has(linkId) ? `<span class="mini-tag opened">已打开</span>` : ''}
+          </div>
+        </div>
+        <a class="watch-btn" href="${url}" target="_blank" rel="noopener" data-link-id="${linkId}">观看 ↗</a>
+      </div>`;
+  }).join('');
+
+  // Next milestone card
+  let nextMsHtml = '';
+  if(nextMs){
+    const msDiff = diffDays(t, nextMs.start);
+    const endDiff = diffDays(t, nextMs.end);
+    let badge = '';
+    if(msDiff <= 0 && endDiff >= 0) badge = `<span class="mini-tag practice">进行中</span>`;
+    else if(msDiff > 0) badge = `<span class="mini-tag seg">还剩 ${msDiff} 天</span>`;
+    else badge = `<span class="mini-tag">已到节点</span>`;
+    nextMsHtml = `
+      <div class="sec-label">
+        <span>下一关键节点</span>
+        <button id="btn-all-ms">查看全部 (${st.msDone}/${st.msTot})</button>
+      </div>
+      <div class="card ms-next">
+        <input class="chk ms-chk" type="checkbox" data-ms="${nextMs.id}" ${meta.milestones[nextMs.id] ? 'checked' : ''} aria-label="完成节点">
+        <div class="ms-next-body">
+          <div class="ms-next-top">
+            <span class="ms-date">${esc(nextMs.title)}</span>
+            ${badge}
+          </div>
+          <div class="ms-desc">${esc(nextMs.label)} · ${esc(nextMs.desc)}</div>
+        </div>
+        ${nextMs.portal ? `<a class="btn sm soft" href="${nextMs.portal}" target="_blank" rel="noopener">前往 ↗</a>` : ''}
+      </div>`;
+  }
+
+  // Round 1 subject breakdown
+  const r1Subjects = ['马原', '史纲', '公共行政学', '中国行政史'];
+  const subjHtml = r1Subjects.map(name => {
+    const items = P1.filter(x => x[1] === name);
+    const done = items.filter(x => state['p1-' + x[0]]).length;
+    const pct = Math.round(done / items.length * 100);
+    return `
+      <button class="subj-card" data-jump-course="${esc(name)}">
+        <div class="subj-name">${esc(name)}</div>
+        <div class="subj-stat">${done} / ${items.length} 天 · ${pct}%</div>
+        <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+      </button>`;
+  }).join('');
+
+  // Next 3 days preview
+  const upItems = [];
+  for(let k = focusIdx + 1; k <= Math.min(P1.length - 1, focusIdx + 3); k++){
+    const u = P1[k];
+    const udt = parseYmd(u[0]);
+    const uDone = !!state['p1-' + u[0]];
+    upItems.push(`
+      <button class="up-item" data-jump-day="${k}">
+        <div class="up-top">
+          <b>${fmtMMDD(u[0])} ${WK[udt.getDay()]}</b>
+          <span>${uDone ? '已完成 ✓' : u[2] + ' 分钟'}</span>
+        </div>
+        <div class="up-title">${esc(u[1])} · ${esc(u[3][0] ? u[3][0][2] : '')}</div>
+      </button>`);
+  }
+
+  host.innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">今日执行</h1>
+        <div class="page-sub">第 1 期 · 已完成 ${st.p1Done} / ${st.p1Tot} 天（${st.p1Pct}%）</div>
+      </div>
+      <div class="head-pills">${pills.join('')}</div>
+    </div>
+
+    ${catchupHtml}
+
+    <div class="focus-card ${isDone ? 'is-done' : ''}">
+      <div class="focus-top">
+        <div class="focus-meta">
+          <span class="focus-date">${fmtShortDate(d[0])} ${WK[dt.getDay()]}</span>
+          ${dayTag}
+          <span class="pill brand">${esc(d[1])}</span>
+          <span class="focus-daynum">第 ${focusIdx + 1} / ${P1.length} 天</span>
+        </div>
+        <div class="stepper">
+          <button class="btn icon soft" id="step-prev" ${focusIdx <= 0 ? 'disabled' : ''} title="前一天">←</button>
+          <button class="btn sm soft" id="step-today">今天</button>
+          <button class="btn icon soft" id="step-next" ${focusIdx >= P1.length - 1 ? 'disabled' : ''} title="后一天">→</button>
+        </div>
+      </div>
+
+      ${urgentHtml}
+
+      <div class="timer-strip">
+        <div class="timer-info">
+          <div class="timer-presets">
+            <button class="preset-chip ${timerPreset==='video'?'active':''}" data-preset="video">看课 ${d[2]}′</button>
+            <button class="preset-chip ${timerPreset==='quiz'?'active':''}" data-preset="quiz">刷题 10′</button>
+            ${d[2] !== 25 ? `<button class="preset-chip ${timerPreset==='pomo'?'active':''}" data-preset="pomo">番茄 25′</button>` : ''}
+          </div>
+        </div>
+        <div class="timer-ctrl">
+          <span class="timer-clock ${timerRunning?'running':''}" id="timer-clock">${fmtClock(timerRemainSec)}</span>
+          <div class="timer-btns">
+            <button class="btn sm ${timerRunning?'soft':'primary'}" id="timer-toggle">${timerRunning ? '暂停' : (timerRemainSec < timerTotalSec && timerRemainSec > 0 ? '继续' : '开始')}</button>
+            <button class="btn sm soft" id="timer-reset">重置</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="vid-list">${vidsHtml}</div>
+
+      <div class="note-row">
+        <input class="note-input" id="day-note" value="${esc(noteVal)}" placeholder="记录今日笔记、考点或错题备忘…">
+      </div>
+
+      <div class="focus-foot">
+        <div class="focus-foot-info">共 ${d[3].length} 段视频 · 约 ${d[2]} 分钟 + 10 分钟刷题</div>
+        <div class="focus-foot-actions">
+          ${isDone && focusIdx < P1.length - 1 ? `<button class="btn" id="btn-next-after-done">继续下一天 →</button>` : ''}
+          <button class="btn ${isDone ? 'done-state' : 'primary'}" id="btn-complete-day">
+            ${isDone ? '已完成今日打卡 ✓' : '完成今日打卡'}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    ${nextMsHtml}
+
+    <div class="sec-label">
+      <span>第 1 期四科进度</span>
+      <button id="btn-open-plan">完整计划 →</button>
+    </div>
+    <div class="subj-grid">${subjHtml}</div>
+
+    ${upItems.length ? `
+      <div class="sec-label"><span>接下来安排</span></div>
+      <div class="up-list">${upItems.join('')}</div>
+    ` : ''}
+  `;
+
+  // Bind Today interactions
+  const btnPrev = document.getElementById('step-prev');
+  const btnNext = document.getElementById('step-next');
+  const btnToday = document.getElementById('step-today');
+  if(btnPrev) btnPrev.onclick = () => { if(focusIdx > 0){ focusIdx--; resetTimerForDay('video'); renderToday(); } };
+  if(btnNext) btnNext.onclick = () => { if(focusIdx < P1.length - 1){ focusIdx++; resetTimerForDay('video'); renderToday(); } };
+  if(btnToday) btnToday.onclick = () => { focusIdx = resolveDefaultFocusIdx(); resetTimerForDay('video'); renderToday(); };
+
+  const btnOv = document.getElementById('btn-go-overdue');
+  if(btnOv) btnOv.onclick = () => { focusIdx = st.overdueIdxs[0]; resetTimerForDay('video'); renderToday(); };
+
+  host.querySelectorAll('.preset-chip').forEach(btn => {
+    btn.onclick = () => { resetTimerForDay(btn.dataset.preset); renderToday(); };
+  });
+  document.getElementById('timer-toggle').onclick = toggleTimer;
+  document.getElementById('timer-reset').onclick = () => { resetTimerForDay(timerPreset); updateTimerDOM(); };
+
+  // Sub-video checkboxes
+  host.querySelectorAll('.sub-chk').forEach(cb => {
+    cb.onchange = () => {
+      const idx = Number(cb.dataset.sub);
+      if(!meta.subs[dayKey]) meta.subs[dayKey] = {};
+      if(isDone && !cb.checked){
+        // Unchecking a sub-item when day was done: seed all other items checked and uncheck day
+        d[3].forEach((_, i) => { meta.subs[dayKey][i] = i !== idx; });
+        state[dayKey] = false;
+        saveState();
+      } else {
+        meta.subs[dayKey][idx] = cb.checked;
+        // If all videos checked, auto-complete day
+        const allDone = d[3].every((_, i) => !!meta.subs[dayKey][i]);
+        if(allDone && !state[dayKey]){
+          state[dayKey] = true;
+          saveState();
+          showToast(`已完成 ${fmtMMDD(d[0])} ${d[1]} 全部视频`);
+        }
+      }
+      saveMeta();
+      updateChrome();
+      renderToday();
+    };
+  });
+
+  // Watch button tracking
+  host.querySelectorAll('.watch-btn').forEach(a => {
+    a.onclick = () => {
+      openedLinks.add(a.dataset.linkId);
+      setTimeout(() => renderToday(), 120);
+    };
+  });
+
+  // Note input
+  const noteInput = document.getElementById('day-note');
+  if(noteInput){
+    noteInput.oninput = () => {
+      const v = noteInput.value.trim();
+      if(v) meta.notes[dayKey] = v;
+      else delete meta.notes[dayKey];
+      saveMeta();
+    };
+  }
+
+  // Complete day CTA
+  document.getElementById('btn-complete-day').onclick = () => {
+    const nextVal = !state[dayKey];
+    state[dayKey] = nextVal;
+    if(nextVal){
+      meta.subs[dayKey] = {};
+      d[3].forEach((_, i) => { meta.subs[dayKey][i] = true; });
+      showToast(`打卡成功 · ${fmtMMDD(d[0])} ${d[1]}`);
+    } else {
+      delete meta.subs[dayKey];
+      showToast('已取消该日打卡');
+    }
+    saveState();
+    saveMeta();
+    updateChrome();
+    renderToday();
+  };
+
+  const btnNextDone = document.getElementById('btn-next-after-done');
+  if(btnNextDone) btnNextDone.onclick = () => {
+    if(focusIdx < P1.length - 1){ focusIdx++; resetTimerForDay('video'); renderToday(); }
+  };
+
+  // Next milestone check
+  const msChk = host.querySelector('.ms-chk');
+  if(msChk) msChk.onchange = () => {
+    const id = msChk.dataset.ms;
+    meta.milestones[id] = msChk.checked;
+    saveMeta();
+    showToast(msChk.checked ? '已标记关键节点完成' : '已恢复待办');
+    renderToday();
+  };
+
+  const btnAllMs = document.getElementById('btn-all-ms');
+  if(btnAllMs) btnAllMs.onclick = () => { coursesSubTab = 'dates'; switchTab('courses'); };
+
+  document.getElementById('btn-open-plan').onclick = () => {
+    planRound = 'r1'; planCourse = 'all'; planStatus = 'all'; switchTab('plan');
+  };
+
+  host.querySelectorAll('[data-jump-course]').forEach(btn => {
+    btn.onclick = () => {
+      planRound = 'r1';
+      planCourse = btn.dataset.jumpCourse;
+      planStatus = 'all';
+      planSearch = '';
+      switchTab('plan');
+    };
+  });
+
+  host.querySelectorAll('[data-jump-day]').forEach(btn => {
+    btn.onclick = () => {
+      focusIdx = Number(btn.dataset.jumpDay);
+      resetTimerForDay('video');
+      renderToday();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+  });
+}
+
+/* ---------- Render: VIEW 2 PLAN ---------- */
+function renderPlan(){
+  const host = document.getElementById('view-plan');
+  const st = getStats();
+  const t = todayStr();
+
+  const roundMeta = {
+    r1: { label:'第 1 期', sub:'2026-12-29 → 2027-03-31 · 逐日视频 · 每天约 25 分钟视频 + 10 分钟刷题', cnt:`${st.rStats.r1.done}/${st.rStats.r1.tot}` },
+    r2: { label:'第 2 期', sub:'2027-04-12 → 2027-10-22 · 27 周 · 4 门 · 每周拆成 3–4 次观看', cnt:`${st.rStats.r2.done}/${st.rStats.r2.tot}` },
+    r3: { label:'第 3 期', sub:'2027-10-25 → 2028-04-07 · 24 周 · 3 门 · 节奏较轻，可补前两期薄弱科', cnt:`${st.rStats.r3.done}/${st.rStats.r3.tot}` },
+    r4: { label:'第 4 期', sub:'2028-04-10 → 2028-10-27 · 28 周 · 2 门 · 同期报 14833 / 14834 实践课', cnt:`${st.rStats.r4.done}/${st.rStats.r4.tot}` }
+  };
+
+  // Courses list for filter chips
+  let courseNames = [];
+  if(planRound === 'r1'){
+    courseNames = ['马原', '史纲', '公共行政学', '中国行政史'];
+  } else {
+    PW[planRound].forEach(r => { if(!courseNames.includes(r[1])) courseNames.push(r[1]); });
+  }
+  if(planCourse !== 'all' && !courseNames.includes(planCourse)) planCourse = 'all';
+
+  const q = planSearch.trim().toLowerCase();
+  let listHtml = '';
+
+  if(planRound === 'r1'){
+    const groups = new Map();
+    P1.forEach((d, idx) => {
+      const dt = parseYmd(d[0]);
+      const mon = new Date(dt);
+      const w = dt.getDay();
+      mon.setDate(dt.getDate() + (w === 0 ? -6 : 1 - w));
+      const wkKey = ymd(mon);
+      if(!groups.has(wkKey)) groups.set(wkKey, { mon, items: [] });
+      groups.get(wkKey).items.push({ d, idx, dt });
+    });
+
+    // Find active week (containing today or first incomplete)
+    let activeWk = null;
+    for(const [wkKey, g] of groups){
+      if(g.items.some(x => x.d[0] === t)){ activeWk = wkKey; break; }
+    }
+    if(!activeWk){
+      for(const [wkKey, g] of groups){
+        if(g.items.some(x => !state['p1-' + x.d[0]])){ activeWk = wkKey; break; }
+      }
+    }
+
+    let renderedGroups = 0;
+    for(const [wkKey, g] of groups){
+      const end = new Date(g.mon); end.setDate(g.mon.getDate() + 6);
+      const range = `${g.mon.getMonth()+1}/${g.mon.getDate()} – ${end.getMonth()+1}/${end.getDate()}`;
+      const doneInWk = g.items.filter(x => state['p1-' + x.d[0]]).length;
+      const totInWk = g.items.length;
+
+      const filtered = g.items.filter(({ d }) => {
+        const key = 'p1-' + d[0];
+        const checked = !!state[key];
+        if(planCourse !== 'all' && d[1] !== planCourse) return false;
+        if(planStatus === 'todo' && checked) return false;
+        if(planStatus === 'done' && !checked) return false;
+        if(q){
+          const hay = (d[0] + ' ' + d[1] + ' ' + d[3].map(x => x[0] + ' ' + x[2] + ' P' + x[1]).join(' ') + ' ' + (meta.notes[key] || '')).toLowerCase();
+          if(!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      if(!filtered.length) continue;
+      renderedGroups++;
+
+      const shouldOpen = planExpandAll || !!q || planCourse !== 'all' || planStatus !== 'all' || wkKey === activeWk;
+      const rowsHtml = filtered.map(({ d, idx, dt }) => {
+        const key = 'p1-' + d[0];
+        const checked = !!state[key];
+        const isToday = d[0] === t;
+        const isOverdue = d[0] < t && !checked;
+        const special = (d[0] === '2027-01-11' || d[0] === '2027-01-15');
+        let flag = '';
+        if(d[0] === '2027-01-11') flag = `<div class="t-flag">今天 8:30 起注册（zk.zjzs.net）｜1/15 16:30 前缴费 200 元</div>`;
+        if(d[0] === '2027-01-15') flag = `<div class="t-flag">今天 16:30 缴费截止，逾期不补</div>`;
+        const links = d[3].map(it => {
+          const [bv, page, title, min, seg, segs] = it;
+          let label = title;
+          if(segs > 1 && seg > 0){
+            const stot = Math.max(seg, segs);
+            label += ` · 第${seg}/${stot}段(${min}′${seg > 1 ? ` 从${(seg-1)*25}′起` : ''})`;
+          }
+          return `<a href="${biliUrl(bv, page, seg, segs)}" target="_blank" rel="noopener">${esc(label)} · P${page} ↗</a>`;
+        }).join('');
+        const note = meta.notes[key];
+
+        return `
+          <div class="task-row ${isToday ? 'is-today' : ''} ${special ? 'is-warn' : ''} ${checked ? 'is-done' : ''}" data-day-anchor="${d[0]}">
+            <input class="chk plan-chk" type="checkbox" data-key="${key}" ${checked ? 'checked' : ''}>
+            <div class="task-main">
+              <div class="task-top">
+                <span class="t-day">${d[0].slice(5)} ${WK[dt.getDay()]}</span>
+                ${isToday ? `<span class="mini-tag seg">今天</span>` : ''}
+                ${isOverdue ? `<span class="mini-tag practice">待补</span>` : ''}
+                <span class="t-course">${esc(d[1])}</span>
+                <div class="t-right">
+                  <span class="t-mins">${d[2]} 分钟</span>
+                  <button class="t-focus" data-focus-idx="${idx}">聚焦</button>
+                </div>
+              </div>
+              ${flag}
+              <div class="t-links">${links}</div>
+              ${note ? `<div class="t-note-preview">笔记：${esc(note)}</div>` : ''}
+            </div>
+          </div>`;
+      }).join('');
+
+      listHtml += `
+        <details class="wk-group" data-wk="${wkKey}" ${shouldOpen ? 'open' : ''}>
+          <summary>
+            <span class="chev">▸</span>
+            <span class="wk-title">${range}</span>
+            <span class="wk-sub">${wkKey === activeWk ? '本周' : totInWk + ' 天'}</span>
+            <span class="wk-right">
+              <span>${doneInWk}/${totInWk}</span>
+              <span class="wk-bar"><i style="width:${totInWk ? doneInWk/totInWk*100 : 0}%"></i></span>
+            </span>
+          </summary>
+          <div class="wk-body">${rowsHtml}</div>
+        </details>`;
+    }
+    if(!renderedGroups) listHtml = `<div class="empty-state">没有匹配的日程任务</div>`;
+  } else {
+    const pk = 'p' + planRound.slice(1);
+    const rows = PW[planRound];
+    const segs = [];
+    rows.forEach(r => {
+      const last = segs[segs.length - 1];
+      if(last && last.name === r[1]) last.rows.push(r);
+      else segs.push({ name: r[1], rows: [r] });
+    });
+
+    let activeSeg = 0;
+    for(let i = 0; i < segs.length; i++){
+      if(segs[i].rows.some(r => !state[pk + '-' + r[0]])){ activeSeg = i; break; }
+    }
+
+    let renderedGroups = 0;
+    segs.forEach((sg, si) => {
+      const doneInSg = sg.rows.filter(r => state[pk + '-' + r[0]]).length;
+      const totInSg = sg.rows.length;
+      const filtered = sg.rows.filter(r => {
+        const key = pk + '-' + r[0];
+        const checked = !!state[key];
+        if(planCourse !== 'all' && r[1] !== planCourse) return false;
+        if(planStatus === 'todo' && checked) return false;
+        if(planStatus === 'done' && !checked) return false;
+        if(q){
+          const hay = (r[0] + ' ' + r[1] + ' ' + r[2] + ' P' + r[3] + '-P' + r[4]).toLowerCase();
+          if(!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      if(!filtered.length) return;
+      renderedGroups++;
+
+      const shouldOpen = planExpandAll || !!q || planCourse !== 'all' || planStatus !== 'all' || si === activeSeg;
+      const first = sg.rows[0][0].slice(0, 7), last = sg.rows[sg.rows.length - 1][0].slice(0, 7);
+      const rowsHtml = filtered.map(r => {
+        const [date, name, bv, pf, pt, min] = r;
+        const dt = parseYmd(date);
+        const key = pk + '-' + date;
+        const checked = !!state[key];
+        const pLabel = pf === pt ? `P${pf}` : `P${pf}–P${pt}`;
+        return `
+          <div class="task-row ${checked ? 'is-done' : ''}">
+            <input class="chk plan-chk" type="checkbox" data-key="${key}" ${checked ? 'checked' : ''}>
+            <div class="task-main">
+              <div class="task-top">
+                <span class="t-day">${dt.getMonth()+1}/${dt.getDate()} 周</span>
+                ${min === 0 ? `<span class="mini-tag">复习 / 刷题缓冲</span>` : ''}
+                <div class="t-right">
+                  <span class="t-mins">${min > 0 ? min + ' 分钟' : '机动复习'}</span>
+                </div>
+              </div>
+              <div class="t-links">
+                <a href="${biliUrl(bv, pf, 0, 1)}" target="_blank" rel="noopener">${esc(name)} · ${pLabel} ↗</a>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+
+      listHtml += `
+        <details class="wk-group" ${shouldOpen ? 'open' : ''}>
+          <summary>
+            <span class="chev">▸</span>
+            <span class="wk-title">${esc(sg.name)}</span>
+            <span class="wk-sub">${first} → ${last}</span>
+            <span class="wk-right">
+              <span>${doneInSg}/${totInSg}</span>
+              <span class="wk-bar"><i style="width:${totInSg ? doneInSg/totInSg*100 : 0}%"></i></span>
+            </span>
+          </summary>
+          <div class="wk-body">${rowsHtml}</div>
+        </details>`;
+    });
+    if(!renderedGroups) listHtml = `<div class="empty-state">没有匹配的周计划任务</div>`;
+  }
+
+  host.innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">学习计划</h1>
+        <div class="page-sub">${roundMeta[planRound].sub}</div>
+      </div>
+    </div>
+
+    <div class="plan-bar">
+      <div class="seg" role="tablist">
+        ${['r1','r2','r3','r4'].map(rk => `
+          <button class="${planRound === rk ? 'active' : ''}" data-round="${rk}">
+            ${roundMeta[rk].label} <span class="ct">${roundMeta[rk].cnt}</span>
+          </button>`).join('')}
+      </div>
+
+      <div class="plan-controls">
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input id="plan-search" value="${esc(planSearch)}" placeholder="搜索课程、章节、日期、BV 号…">
+          <button class="search-clear ${planSearch ? 'show' : ''}" id="plan-search-clear" type="button" aria-label="清除搜索">×</button>
+        </label>
+        <div class="seg">
+          <button class="${planStatus==='all'?'active':''}" data-status="all">全部</button>
+          <button class="${planStatus==='todo'?'active':''}" data-status="todo">待完成</button>
+          <button class="${planStatus==='done'?'active':''}" data-status="done">已完成</button>
+        </div>
+        <button class="btn soft" id="btn-toggle-expand">${planExpandAll ? '收起全部' : '展开全部'}</button>
+      </div>
+
+      <div class="chip-row">
+        <button class="chip ${planCourse === 'all' ? 'active' : ''}" data-course="all">全部科目</button>
+        ${courseNames.map(n => `<button class="chip ${planCourse === n ? 'active' : ''}" data-course="${esc(n)}">${esc(n)}</button>`).join('')}
+      </div>
+    </div>
+
+    <div id="plan-groups">${listHtml}</div>
+  `;
+
+  // Bind Plan events
+  host.querySelectorAll('[data-round]').forEach(b => {
+    b.onclick = () => { planRound = b.dataset.round; planCourse = 'all'; planExpandAll = false; renderPlan(); };
+  });
+  host.querySelectorAll('[data-status]').forEach(b => {
+    b.onclick = () => { planStatus = b.dataset.status; renderPlan(); };
+  });
+  host.querySelectorAll('[data-course]').forEach(b => {
+    b.onclick = () => { planCourse = b.dataset.course; renderPlan(); };
+  });
+
+  const sInput = document.getElementById('plan-search');
+  const sClear = document.getElementById('plan-search-clear');
+  sInput.oninput = () => {
+    planSearch = sInput.value;
+    sClear.classList.toggle('show', !!planSearch);
+    renderPlanGroupsOnly();
+  };
+  sClear.onclick = () => { planSearch = ''; renderPlan(); };
+
+  document.getElementById('btn-toggle-expand').onclick = () => {
+    planExpandAll = !planExpandAll;
+    renderPlan();
+  };
+
+  bindPlanItemEvents(host);
+}
+
+function renderPlanGroupsOnly(){
+  const pos = document.getElementById('plan-search').selectionStart;
+  renderPlan();
+  const inp = document.getElementById('plan-search');
+  if(inp){ inp.focus(); inp.setSelectionRange(pos, pos); }
+}
+
+function bindPlanItemEvents(host){
+  host.querySelectorAll('.plan-chk').forEach(cb => {
+    cb.onchange = () => {
+      const key = cb.dataset.key;
+      state[key] = cb.checked;
+      saveState();
+      updateChrome();
+      renderPlan();
+    };
+  });
+  host.querySelectorAll('[data-focus-idx]').forEach(btn => {
+    btn.onclick = () => {
+      focusIdx = Number(btn.dataset.focusIdx);
+      resetTimerForDay('video');
+      switchTab('today');
+    };
+  });
+}
+
+/* ---------- Render: VIEW 3 COURSES & ROADMAP ---------- */
+function renderCourses(){
+  const host = document.getElementById('view-courses');
+  const t = todayStr();
+  const st = getStats();
+
+  let bodyHtml = '';
+  if(coursesSubTab === 'list'){
+    const kindClass = { '公共课':'', '核心':'seg', '选考':'purple' };
+    const roundTitle = {
+      1: '第 1 期 · 2027-04 考期（15 学分）',
+      2: '第 2 期 · 2027-10 考期（21 学分）',
+      3: '第 3 期 · 2028-04 考期（18 学分）',
+      4: '第 4 期 · 2028-10 考期（8 理论 + 11 实践学分）'
+    };
+    [1, 2, 3, 4].forEach(rd => {
+      const items = COURSES.filter(c => c[3] === rd);
+      const cards = items.map(c => {
+        const [full, short, bv, round, label, dur, book, kind] = c;
+        const code = full.split(' ')[0];
+        const cr = CREDITS[code] || '';
+        const prog = getCourseProgress(c);
+        const pct = prog.tot ? Math.round(prog.done / prog.tot * 100) : 0;
+        const kTag = kind === '选考'
+          ? `<span class="pill purple" style="padding:2px 8px;font-size:11px">${kind}</span>`
+          : (kind === '核心'
+            ? `<span class="mini-tag seg">${kind}</span>`
+            : `<span class="mini-tag">${kind}</span>`);
+        return `
+          <div class="course-card">
+            <div class="cc-top">
+              <div class="cc-name">${esc(full)}</div>
+              <div class="cc-tags">${kTag}<span class="mini-tag">${cr}学分</span></div>
+            </div>
+            <div>
+              <div class="cc-prog-row">
+                <span>${esc(label)} · ${esc(dur)}</span>
+                <span>${prog.done}/${prog.tot} ${prog.unit}</span>
+              </div>
+              <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+            </div>
+            <div class="cc-book">教材：${esc(book)}</div>
+            <div class="cc-foot">
+              <button class="btn sm soft" data-goto-course-round="${round}" data-goto-course-name="${esc(round === 1 ? short : full)}">看学习计划</button>
+              <a class="btn sm primary" href="https://www.bilibili.com/video/${bv}" target="_blank" rel="noopener">B 站视频 ↗</a>
+            </div>
+          </div>`;
+      }).join('');
+      bodyHtml += `<div class="sec-label"><span>${roundTitle[rd]}</span></div><div class="course-grid">${cards}</div>`;
+    });
+
+    bodyHtml += `
+      <div class="sec-label"><span>实践课与毕业论文</span></div>
+      <div class="card card-pad">
+        <div style="font-weight:700;font-size:14px">14833 社会调查分析与实践 (6) · 14834 行政实务智能化 (5)</div>
+        <div style="font-size:13px;color:var(--ink-2);margin-top:6px;line-height:1.6">
+          无需看网课视频：按浙工商继续教育学院官网「自考工作 → 通知」办理（参考 2026 下半年：10/16–22 缴费 → 11 月线上或到校考核）。
+        </div>
+        <div style="margin-top:10px">
+          <a class="btn sm soft" href="https://jxjy.zjgsu.edu.cn/main.htm" target="_blank" rel="noopener">打开浙工商继教院 ↗</a>
+        </div>
+      </div>`;
+  } else if(coursesSubTab === 'timeline'){
+    bodyHtml = `<div class="timeline">${EXAM_ROUNDS.map(r => `
+      <div class="tl-card">
+        <div class="tl-head">
+          <div>
+            <div class="tl-title">${esc(r.badge)}</div>
+            <div class="tl-reg">${esc(r.reg)}</div>
+          </div>
+          <span class="pill brand">${esc(r.credits)}</span>
+        </div>
+        <div class="tl-slots">
+          ${r.slots.map(([slot, name, tone]) => {
+            const cls = tone === 'purple' ? 'pill purple' : (tone === 'amber' ? 'mini-tag practice' : 'mini-tag seg');
+            const extra = tone === 'purple' ? 'style="padding:1px 7px;font-size:11px;border-radius:6px"' : '';
+            return `<div class="tl-slot"><span class="${cls}" ${extra}>${esc(slot)}</span><span>${esc(name)}</span></div>`;
+          }).join('')}
+        </div>
+      </div>`).join('')}</div>`;
+  } else {
+    bodyHtml = `
+      <div class="sec-label" style="margin-top:6px">
+        <span>关键里程碑清单</span>
+        <span>${st.msDone} / ${st.msTot} 已完成</span>
+      </div>
+      <div class="ms-list">
+        ${DATES.map(m => {
+          const done = !!meta.milestones[m.id];
+          const dStart = diffDays(t, m.start);
+          const dEnd = diffDays(t, m.end);
+          let tag = '';
+          if(done) tag = `<span class="mini-tag seg">已完成</span>`;
+          else if(dStart <= 0 && dEnd >= 0) tag = `<span class="mini-tag practice">进行中</span>`;
+          else if(dStart > 0) tag = `<span class="mini-tag">还剩 ${dStart} 天</span>`;
+          else tag = `<span class="mini-tag">已过窗口</span>`;
+          return `
+            <div class="ms-row ${done ? 'done' : ''}">
+              <input class="chk ms-item-chk" type="checkbox" data-ms="${m.id}" ${done ? 'checked' : ''}>
+              <div class="ms-next-body">
+                <div class="ms-next-top">
+                  <span class="ms-date">${esc(m.title)}</span>
+                  ${tag}
+                </div>
+                <div class="ms-desc"><b>${esc(m.label)}</b><br>${esc(m.desc)}</div>
+              </div>
+              ${m.portal ? `<a class="btn sm soft" href="${m.portal}" target="_blank" rel="noopener">官网 ↗</a>` : ''}
+            </div>`;
+        }).join('')}
+      </div>`;
+  }
+
+  host.innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">课程与考期</h1>
+        <div class="page-sub">13 门理论 + 2 门实践 + 毕业论文 · 共 73 学分</div>
+      </div>
+      <div class="seg">
+        <button class="${coursesSubTab==='list'?'active':''}" data-csub="list">课程与教材</button>
+        <button class="${coursesSubTab==='timeline'?'active':''}" data-csub="timeline">四考期全景</button>
+        <button class="${coursesSubTab==='dates'?'active':''}" data-csub="dates">关键节点 (${st.msDone}/${st.msTot})</button>
+      </div>
+    </div>
+    ${bodyHtml}
+  `;
+
+  host.querySelectorAll('[data-csub]').forEach(b => {
+    b.onclick = () => { coursesSubTab = b.dataset.csub; renderCourses(); };
+  });
+  host.querySelectorAll('[data-goto-course-round]').forEach(b => {
+    b.onclick = () => {
+      planRound = 'r' + b.dataset.gotoCourseRound;
+      planCourse = b.dataset.gotoCourseName;
+      planStatus = 'all';
+      planSearch = '';
+      switchTab('plan');
+    };
+  });
+  host.querySelectorAll('.ms-item-chk').forEach(cb => {
+    cb.onchange = () => {
+      meta.milestones[cb.dataset.ms] = cb.checked;
+      saveMeta();
+      renderCourses();
+    };
+  });
+}
+
+/* ---------- Render: VIEW 4 GUIDE & DATA ---------- */
+function renderGuide(){
+  const host = document.getElementById('view-guide');
+  const st = getStats();
+  const hrsDone = (st.minDone / 60).toFixed(1);
+  const hrsTot = Math.round(st.minTot / 60);
+
+  host.innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">指南与数据</h1>
+        <div class="page-sub">进度统计、费用预算、四条铁律与本地备份</div>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-k">第 1 期逐日</div>
+        <div class="stat-v">${st.p1Done} <small>/ ${st.p1Tot} 天</small></div>
+        <div class="prog-track"><div class="prog-fill" style="width:${st.p1Pct}%"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-k">第 2–4 期周任务</div>
+        <div class="stat-v">${st.pwDone} <small>/ ${st.pwTot} 周</small></div>
+        <div class="prog-track"><div class="prog-fill" style="width:${st.pwTot ? Math.round(st.pwDone/st.pwTot*100) : 0}%"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-k">已看视频时长</div>
+        <div class="stat-v">${hrsDone} <small>/ ~${hrsTot} 小时</small></div>
+        <div class="prog-track"><div class="prog-fill" style="width:${st.minTot ? Math.round(st.minDone/st.minTot*100) : 0}%"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-k">关键节点</div>
+        <div class="stat-v">${st.msDone} <small>/ ${st.msTot} 项</small></div>
+        <div class="prog-track"><div class="prog-fill" style="width:${Math.round(st.msDone/st.msTot*100)}%"></div></div>
+      </div>
+    </div>
+
+    <div class="sec-label"><span>常用官方入口</span></div>
+    <div class="portal-row">
+      <a class="portal-card" href="https://zk.zjzs.net" target="_blank" rel="noopener">
+        <div><b>浙江省教育考试院自考系统</b><span>zk.zjzs.net · 注册 / 选课 / 缴费 / 准考证 / 查分</span></div>
+        <span>↗</span>
+      </a>
+      <a class="portal-card" href="https://jxjy.zjgsu.edu.cn/main.htm" target="_blank" rel="noopener">
+        <div><b>浙江工商大学继续教育学院</b><span>jxjy.zjgsu.edu.cn · 实践课与毕业论文通知</span></div>
+        <span>↗</span>
+      </a>
+    </div>
+
+    <div class="sec-label"><span>4 条铁律</span></div>
+    <div class="card card-pad">
+      <div class="rule-list">
+        <div class="rule-item"><span class="rule-num">1</span><div><b>只用 zk.zjzs.net 本人操作</b>：注册、选课、缴费全部自己完成（省考试院公告：委托机构出问题后果自负）。</div></div>
+        <div class="rule-item"><span class="rule-num">2</span><div><b>报名窗口仅 3–4 天、没有补报</b>：1/11 8:30 一到就注册，1/15 16:30 前必须缴完 200 元。</div></div>
+        <div class="rule-item"><span class="rule-num">3</span><div><b>本科毕业必须交学信网可查的专科证</b>：若目前还没有，在自考周期内同步补一个（国开专科免试入学最省事）。</div></div>
+        <div class="rule-item"><span class="rule-num">4</span><div><b>不申请学位不用冲高分</b>：60 分及格即可；如需学位：核心课加权 ≥ 70、论文 ≥ 70，毕业后 6 个月内申请。</div></div>
+      </div>
+    </div>
+
+    <div class="sec-label"><span>费用预算（纯自学全程 ≈ ¥1,150–1,300）</span></div>
+    <div class="card card-pad">
+      <div class="fee-list">
+        <div class="fee-row"><div><div class="fee-name">理论课报考</div><div class="fee-desc">13 门一次过约 650 元，在 zk.zjzs.net 报名时支付</div></div><div class="fee-amt">50 元 / 课次</div></div>
+        <div class="fee-row"><div><div class="fee-name">实践环节报名</div><div class="fee-desc">另加院校考核费（文管类 60 元/课次）</div></div><div class="fee-amt">10 元 / 生·次</div></div>
+        <div class="fee-row"><div><div class="fee-name">本科毕业论文</div><div class="fee-desc">2028 年 9 月报考，浙江工商大学收取</div></div><div class="fee-amt">350 元 / 专业</div></div>
+        <div class="fee-row"><div><div class="fee-name">毕业审定 / 学位审定</div><div class="fee-desc">不申请学位不用交 70 元</div></div><div class="fee-amt">50 / 70 元</div></div>
+        <div class="fee-row"><div><div class="fee-name">可选：网络助学</div><div class="fee-desc">省考试院指定平台，按 30%+70% 合成成绩，只给最怕的科目买</div></div><div class="fee-amt">150 元 / 门</div></div>
+      </div>
+    </div>
+
+    <div class="sec-label"><span>进度备份与恢复</span></div>
+    <div class="card card-pad">
+      <div style="font-size:13px;color:var(--ink-2)">打卡记录与学习笔记保存在当前浏览器本地。换手机或电脑时，可导出 JSON 文件并在另一端导入同步。</div>
+      <div class="backup-actions">
+        <button class="btn primary" id="btn-export">导出进度 (.json)</button>
+        <button class="btn" id="btn-import">导入恢复进度</button>
+        <button class="btn danger" id="btn-reset-all" style="margin-left:auto">清空全部进度</button>
+      </div>
+    </div>
+
+    <div class="source-foot">
+      信息来源：浙江省教育考试院《浙江省2027年4月高等教育自学考试报名公告》(2026-12-16) 及《报名指南》《报考说明》附件；《浙江省高等教育自学考试专业考试计划（2023年）》120402（浙工商主考）；省考试院《2027年4月开考课程》《用书目录》；B 站视频以 BV 号 + 分 P 定位。开考科目可能微调，每期报名前请以官网为准。
+    </div>
+  `;
+
+  document.getElementById('btn-export').onclick = () => {
+    const payload = { version: 4, exportedAt: new Date().toISOString(), state, meta };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `zikao-progress-${todayStr()}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    showToast('已导出进度备份文件');
+  };
+
+  document.getElementById('btn-import').onclick = () => {
+    document.getElementById('import-file').click();
+  };
+
+  document.getElementById('btn-reset-all').onclick = () => {
+    openModal(
+      '清空全部打卡与笔记？',
+      '此操作会清除本机保存的所有课程勾选、关键节点状态与每日笔记，建议先导出备份。',
+      '确认清空',
+      () => {
+        state = {};
+        meta = { subs:{}, milestones:{}, notes:{} };
+        saveState();
+        saveMeta();
+        updateChrome();
+        renderCurrent();
+        showToast('已清空全部进度');
+      }
+    );
+  };
+}
+
+/* ---------- Import Handler ---------- */
+document.getElementById('import-file').onchange = e => {
+  const file = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try{
+      const data = JSON.parse(reader.result);
+      if(data && typeof data.state === 'object'){
+        state = data.state;
+        if(data.meta && typeof data.meta === 'object'){
+          meta = {
+            subs: data.meta.subs || {},
+            milestones: data.meta.milestones || {},
+            notes: data.meta.notes || {}
+          };
+        }
+        saveState();
+        saveMeta();
+        updateChrome();
+        renderCurrent();
+        showToast('已成功恢复备份进度');
+      } else {
+        showToast('文件格式不正确');
+      }
+    }catch(err){
+      showToast('解析备份文件失败');
+    }
+  };
+  reader.readAsText(file);
+};
+
+/* ---------- Routing & Lifecycle ---------- */
+function renderCurrent(){
+  if(activeTab === 'today') renderToday();
+  else if(activeTab === 'plan') renderPlan();
+  else if(activeTab === 'courses') renderCourses();
+  else if(activeTab === 'guide') renderGuide();
+}
+
+function switchTab(tab, pushHash = true){
+  if(!['today','plan','courses','guide'].includes(tab)) tab = 'today';
+  activeTab = tab;
+  if(pushHash && location.hash !== '#' + tab){
+    history.replaceState(null, '', '#' + tab);
+  }
+  updateChrome();
+  renderCurrent();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+document.querySelectorAll('[data-tab]').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+window.addEventListener('hashchange', () => {
+  const h = location.hash.replace('#', '');
+  if(['today','plan','courses','guide'].includes(h) && h !== activeTab){
+    switchTab(h, false);
+  }
+});
+
+/* Keyboard shortcuts on desktop (when not typing in inputs) */
+document.addEventListener('keydown', e => {
+  const tag = (e.target && e.target.tagName) || '';
+  if(tag === 'INPUT' || tag === 'TEXTAREA') return;
+  if(e.metaKey || e.ctrlKey || e.altKey) return;
+  if(e.key === '1') switchTab('today');
+  else if(e.key === '2') switchTab('plan');
+  else if(e.key === '3') switchTab('courses');
+  else if(e.key === '4') switchTab('guide');
+  else if(e.key === '/' && activeTab === 'plan'){
+    e.preventDefault();
+    const inp = document.getElementById('plan-search');
+    if(inp) inp.focus();
+  }
+});
+
+/* Boot */
+resetTimerForDay('video');
+const initHash = location.hash.replace('#', '');
+if(['today','plan','courses','guide'].includes(initHash)) activeTab = initHash;
+updateChrome();
+renderCurrent();
+
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
